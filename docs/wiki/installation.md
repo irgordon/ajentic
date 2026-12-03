@@ -32,8 +32,8 @@ Use Git for source checkout. Install a supported LTS Node.js line, including npm
 from the [official Node.js downloads](https://nodejs.org/en/download).
 The project supports:
 
-- Node 22.23.4 or newer **within 22.x**.
-- Node 24.22.1 or newer **within 24.x**.
+- Node 22.23.5 or newer **within 22.x**.
+- Node 24.22.3 or newer **within 24.x**.
 
 Older patches, prereleases, and other major lines fail the project preflight.
 For example, Node 26 is not supported just because its number is higher.

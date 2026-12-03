@@ -199,7 +199,7 @@ Keep upstream font/icon sources and license notices when updating these assets.
 
 ## Toolchain and Validation Limits
 
-CI builds with Node 22.23.4 and checks compatibility with 24.22.1. Explicit Python
+CI builds with Node 22.23.5 and checks compatibility with 24.22.3. Explicit Python
 jobs use 3.12; local tooling requires at least 3.11. Rust follows stable, so new
 Clippy diagnostics may appear even when an older local compiler passed.
 Third-party Action references still use major/stable tags rather than all being

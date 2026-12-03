@@ -5,13 +5,13 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { MINIMUM_NODE_RELEASES, requireSupportedNodeVersion, supportedNodeRange } from './check_node_version.mjs';
 
-for (const version of ['22.23.4', '22.23.5', '22.24.0', '24.22.1', '24.22.2', '24.23.0']) {
+for (const version of ['22.23.5', '22.23.6', '22.24.0', '24.22.3', '24.22.4', '24.23.0']) {
   test(`supported stable release ${version} is accepted`, () => {
     assert.equal(requireSupportedNodeVersion(version), version);
   });
 }
 
-for (const version of ['22.23.3', '22.22.99', '24.22.0', '24.21.99', '20.99.99', '23.1.0', '26.12.0', '24.22.1-rc.1', '22']) {
+for (const version of ['22.23.4', '22.23.3', '22.22.99', '24.22.2', '24.22.1', '24.22.0', '24.21.99', '20.99.99', '23.1.0', '26.12.0', '24.22.3-rc.1', '22']) {
   test(`unsupported release ${version} is rejected`, () => {
     assert.throws(() => requireSupportedNodeVersion(version));
   });

@@ -113,14 +113,14 @@ the workflows. The license-inventory gate below is not its replacement and does
 not assert that dependencies are vulnerability-free. A vulnerability-audit gate
 remains a separate follow-up decision.
 
-Node.js 22.23.4 and Python 3.12 are selected in the relevant Actions jobs. Rust remains
+Node.js 22.23.5 and Python 3.12 are selected in the relevant Actions jobs. Rust remains
 on the existing stable toolchain. The two-build comparison establishes repeatability
 within that environment, not across changing compiler versions or operating systems.
 
 | Input | Pinning level and remaining variability |
 | --- | --- |
 | npm dependencies | Exact resolved versions and integrity hashes in `ui/package-lock.json`. |
-| Node.js | Exact 22.23.4 primary/build pin and exact 24.22.1 compatibility pin; updates require an explicit change. |
+| Node.js | Exact 22.23.5 primary/build pin and exact 24.22.3 compatibility pin; updates require an explicit change. |
 | Python | Minor version 3.12 where setup-python is used; patch can change. Other jobs use runner Python. |
 | Rust | Moving `stable` channel; no exact compiler release pin. |
 | Runner | Moving `ubuntu-latest` image. |
@@ -142,9 +142,9 @@ behavior-preserving update. This is toolchain compatibility, not an authority ch
 
 ### Enforce the supported Node security floors
 
-The minimum supported LTS releases are 22.23.4 within Node 22 and 24.22.1 within
-Node 24, based on the Node.js security releases dated 2026-10-21. Package engines
-declare `^22.23.4 || ^24.22.1`; the runtime-policy self-tests require the lockfile
+The minimum supported LTS releases are 22.23.5 within Node 22 and 24.22.3 within
+Node 24. Package engines
+declare `^22.23.5 || ^24.22.3`; the runtime-policy self-tests require the lockfile
 and every explicit workflow Node pin to agree with that policy.
 
 Dependency installation has a preinstall hook; UI commands invoke the preflight
@@ -154,8 +154,8 @@ unlisted major lines are rejected. Rejecting an unlisted major denotes absence
 of a supported project policy, not a claim that every such major is vulnerable.
 This is a development prerequisite check, not runtime execution authority.
 
-Primary CI, artifact, RC, and final workflow build steps pin 22.23.4. The separate
-Node 24 compatibility job uses 24.22.1 for UI and contract checks. The existing
+Primary CI, artifact, RC, and final workflow build steps pin 22.23.5. The separate
+Node 24 compatibility job uses 24.22.3 for UI and contract checks. The existing
 required Full deterministic check depends on that job and uses `always()` plus
 an explicit prerequisite-status check. Failed, skipped, cancelled, missing, and
 unknown results fail the aggregate instead of allowing it to be skipped. Fixtures
@@ -288,8 +288,8 @@ and checksums file and compare `shasum -a 256` output with the committed CI valu
 - [PR #300](https://github.com/irgordon/ajentic/pull/300)
 - [Independent CI evidence](https://github.com/irgordon/ajentic/actions/runs/40015237376)
 - [Independent reproducibility evidence](https://github.com/irgordon/ajentic/actions/runs/40015237309)
-- [Node.js 22.23.4 security release](https://nodejs.org/en/blog/release/v22.23.4)
-- [Node.js 24.22.1 security release](https://nodejs.org/en/blog/release/v24.22.1)
+- [Node.js 22.23.5 release](https://nodejs.org/en/blog/release/v22.23.5)
+- [Node.js 24.22.3 release](https://nodejs.org/en/blog/release/v24.22.3)
 - [GitHub skipped-job status behavior](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)
 - `docs/contracts/development-license-review.json`
 - `tests/schema-coverage.json`
