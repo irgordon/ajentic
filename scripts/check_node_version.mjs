@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MINIMUM_NODE_RELEASES = Object.freeze({ 22: '22.23.4', 24: '24.22.1' });
+export const MINIMUM_NODE_RELEASES = Object.freeze({ 22: '22.23.5', 24: '24.22.3' });
 const VERSION_PATTERN = /^v?(\d+)\.(\d+)\.(\d+)$/;
 
 export function requireSupportedNodeVersion(version = process.versions.node) {
