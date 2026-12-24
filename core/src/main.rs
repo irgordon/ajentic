@@ -14,6 +14,20 @@ use ajentic_core::api::{
 use ajentic_core::execution::provider_output_is_authoritative;
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("identity-service") {
+        if std::env::args().count() != 2 {
+            eprintln!("identity.invalid_ingress_request");
+            std::process::exit(1);
+        }
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        match ajentic_core::authority::identity::run_identity_service() {
+            Ok(()) => return,
+            Err(error) => eprintln!("{}", error.code()),
+        }
+        #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+        eprintln!("identity.ingress_unavailable");
+        std::process::exit(1);
+    }
     let summary = run_from_args(std::env::args());
     println!("{summary}");
 }
