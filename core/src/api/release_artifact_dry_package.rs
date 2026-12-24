@@ -713,10 +713,7 @@ pub fn write_release_artifact_dry_package(
     package: &ReleaseArtifactDryPackage,
     caller_provided_path: &Path,
 ) -> Result<ReleaseArtifactDryPackageWriteResult, Vec<ReleaseArtifactDryPackageValidationError>> {
-    validate_release_artifact_dry_package(package)?;
-    let serialized = serialize_release_artifact_dry_package(package)?;
-    std::fs::write(caller_provided_path, serialized)
-        .map_err(|_| vec![ReleaseArtifactDryPackageValidationError::MalformedDryPackageInput])?;
+    persistence::persist_release_artifact_dry_package(package, caller_provided_path)?;
     let mut written = package.clone();
     written.metadata.dry_package_status = ReleaseArtifactDryPackageStatus::DryPackageWritten;
     Ok(ReleaseArtifactDryPackageWriteResult {
@@ -732,7 +729,7 @@ pub fn write_release_artifact_dry_package(
 pub fn read_release_artifact_dry_package(
     caller_provided_path: &Path,
 ) -> Result<ReleaseArtifactDryPackageReadResult, Vec<ReleaseArtifactDryPackageValidationError>> {
-    let contents = std::fs::read_to_string(caller_provided_path)
+    let contents = read_local_persistence_text(caller_provided_path)
         .map_err(|_| vec![ReleaseArtifactDryPackageValidationError::MalformedDryPackageInput])?;
     let package = parse_release_artifact_dry_package(&contents)?;
     let read_back = validate_release_artifact_dry_package_read_back(&contents);
@@ -1500,8 +1497,16 @@ mod tests {
     fn explicit_write_read_and_read_back_validation_use_caller_path() {
         let package = dry_package();
         let dir = phase_172_temp_dir("write-read");
-        std::fs::create_dir_all(&dir).unwrap();
+        create_local_persistence_dir(&dir).unwrap();
         let path = dir.join("dry-package.txt");
+        assert_eq!(
+            read_release_artifact_dry_package(&dir).unwrap_err(),
+            vec![ReleaseArtifactDryPackageValidationError::MalformedDryPackageInput]
+        );
+        assert_eq!(
+            write_release_artifact_dry_package(&package, &dir).unwrap_err(),
+            vec![ReleaseArtifactDryPackageValidationError::MalformedDryPackageInput]
+        );
         let write = write_release_artifact_dry_package(&package, &path).unwrap();
         assert_eq!(write.path, path.display().to_string());
         assert_eq!(
@@ -1522,8 +1527,7 @@ mod tests {
             read.read_back.validation_status,
             ReleaseArtifactDryPackageValidationStatus::Valid
         );
-        let _ = std::fs::remove_file(path);
-        let _ = std::fs::remove_dir_all(dir);
+        remove_local_persistence_tree(dir).unwrap();
     }
 
     #[test]
