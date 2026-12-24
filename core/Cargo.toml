@@ -6,6 +6,9 @@ license = "MIT"
 
 [dependencies]
 
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+rustix = { version = "=1.1.7", default-features = false, features = ["std", "fs", "net", "process", "rand"] }
+
 [[test]]
 name = "integration_smoke"
 path = "../tests/integration_smoke.rs"
@@ -65,3 +68,8 @@ path = "../tests/verifier_receipt_integrity.rs"
 [[test]]
 name = "outcome_evidence_binding"
 path = "../tests/outcome_evidence_binding.rs"
+
+[profile.release]
+# Keep LLVM code generation in one unit to avoid varying generated symbol
+# suffixes and build IDs across clean source directories (rustc 1.100.1).
+codegen-units = 1
