@@ -6,6 +6,11 @@ const DEFAULT_ROOT = process.cwd();
 
 const API_MOD_PATH = 'core/src/api/mod.rs';
 const PERSISTENCE_PATH = 'core/src/api/persistence.rs';
+const IDENTITY_PLATFORM_PATH = 'core/src/authority/identity/platform.rs';
+const IDENTITY_PLATFORM_TEST_PATH = 'core/src/authority/identity/platform/tests.rs';
+// Only fixture setup/cleanup uses these std filesystem operations here.
+// Rustix is separately scoped to this exact platform file.
+const IDENTITY_PLATFORM_FS_TOKENS = new Set(['std::fs', 'OpenOptions', 'write(', 'remove_dir', 'remove_dir_all']);
 
 const API_MOD_FORBIDDEN = [
   'pub enum',
@@ -127,6 +132,7 @@ function stripStringsAndComments(input) {
   let output = '';
   let i = 0;
   let state = 'code';
+  let blockDepth = 0;
 
   while (i < input.length) {
     const ch = input[i];
@@ -151,6 +157,7 @@ function stripStringsAndComments(input) {
 
       if (ch === '/' && next === '*') {
         state = 'block_comment';
+        blockDepth = 1;
         output += '  ';
         i += 2;
         continue;
@@ -164,6 +171,14 @@ function stripStringsAndComments(input) {
       }
 
       if (ch === "'") {
+        // A Rust lifetime/label is apostrophe + identifier without a closing
+        // apostrophe. Treat it as code, not a multi-line character literal.
+        const lifetime = /^'[A-Za-z_][A-Za-z0-9_]*/.exec(input.slice(i));
+        if (lifetime && input[i + lifetime[0].length] !== "'") {
+          output += lifetime[0];
+          i += lifetime[0].length;
+          continue;
+        }
         state = 'char';
         output += ' ';
         i += 1;
@@ -188,8 +203,15 @@ function stripStringsAndComments(input) {
     }
 
     if (state === 'block_comment') {
+      if (ch === '/' && next === '*') {
+        blockDepth += 1;
+        output += '  ';
+        i += 2;
+        continue;
+      }
       if (ch === '*' && next === '/') {
-        state = 'code';
+        blockDepth -= 1;
+        if (blockDepth === 0) state = 'code';
         output += '  ';
         i += 2;
       } else {
@@ -325,7 +347,7 @@ export function lintRustBoundaries(rootDirArg) {
     }
 
     for (const token of ONLY_IN_PERSISTENCE) {
-      if (relPath === PERSISTENCE_PATH) {
+      if (relPath === PERSISTENCE_PATH || (relPath === IDENTITY_PLATFORM_TEST_PATH && IDENTITY_PLATFORM_FS_TOKENS.has(token))) {
         continue;
       }
 
@@ -337,6 +359,18 @@ export function lintRustBoundaries(rootDirArg) {
           match,
           `'${token}' is only allowed in ${PERSISTENCE_PATH}`,
         );
+      }
+    }
+
+    if (relPath !== IDENTITY_PLATFORM_PATH && relPath !== IDENTITY_PLATFORM_TEST_PATH) {
+      for (const match of matchesRegex(scanned, /\brustix\b/g)) {
+        pushIssue(issues, 'error', relPath, match, 'rustix is only allowed in the identity platform boundary');
+      }
+    }
+
+    if (relPath === IDENTITY_PLATFORM_PATH) {
+      for (const match of matchesRegex(scanned, /\b(?:AddressFamily::INET6?|SocketType::STREAM|SocketType::DGRAM)\b/g)) {
+        pushIssue(issues, 'error', relPath, match, 'identity ingress permits only Unix sequence-packet sockets');
       }
     }
 

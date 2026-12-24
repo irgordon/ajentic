@@ -74,6 +74,11 @@ node scripts/test_audit_dependency_licenses.mjs
 node scripts/audit_dependency_licenses.mjs
 echo "  dependency license inventory OK"
 
+echo "Auditing Rust locked dependency licenses..."
+cargo fetch --manifest-path core/Cargo.toml --locked
+python3 scripts/audit_rust_dependency_licenses.py
+echo "  Rust dependency license inventory OK"
+
 echo "Running validation infrastructure regression tests..."
 python3 -m unittest discover -s scripts -p 'test_validation_*.py'
 echo "  validation infrastructure OK"
