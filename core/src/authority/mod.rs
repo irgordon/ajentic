@@ -1,3 +1,6 @@
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub mod identity;
+
 use crate::integrity::Digest;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
