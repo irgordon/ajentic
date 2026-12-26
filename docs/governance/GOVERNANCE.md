@@ -561,12 +561,19 @@ CHANGELOG.md must not contain:
 * procedural instructions
 * claims of runtime capability that does not exist
 
-Versioning follows:
+Active changelog entries use unique, strictly descending three-part version
+headings (`vMAJOR.MINOR.PATCH - YYYY-MM-DD`) and record accepted work only.
+Do not use an "Unreleased" heading or any equivalent unnumbered placeholder.
+Increment PATCH for maintenance, documentation, fixes, and compatible hardening;
+increment MINOR and reset PATCH for a compatible functional milestone.
+The initial pre-v1 phase history uses `v0.<phase>.<patch>` in the active log;
+archived historical records retain their original phase markers. MAJOR changes
+require an explicitly authorized new release identity.
 
-v0.0.0 = Initial repo
-v0.0.x = Phase task increment
-v0.x.0 = Major milestone
-vX.0.0 = Release version
+A changelog version identifies repository change history. It does not create
+a Git tag, publish a GitHub Release, change package metadata, or grant release
+or runtime authority. Preserve the recorded phase identifiers and acceptance
+evidence when normalizing old labels.
 
 ## 27. Roadmap rule
 
