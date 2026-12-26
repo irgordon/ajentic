@@ -11,6 +11,16 @@ The published GitHub release remains [v1.0.0](https://github.com/irgordon/ajenti
 Dates record the original phase evidence or the UTC merge date for PR-based entries.
 Pre-v1 active phase records are mapped to `v0.<phase>.<patch>` (base phase = patch 0), with unique patches for out-of-band records. Their original phase names and evidence remain in the body. The older [changelog archives](docs/changelog/) preserve their original historical labels.
 
+## v1.2.5 - 2026-12-26 - Development dependency security remediation
+
+### Security
+- Update the existing Ajv transitive development dependency fast-uri from 3.0.1 to 3.1.9; all other dependency resolutions remain unchanged.
+- Review the shipped BSD-3-Clause license and align the license inventory, regression assertion, and maintainer guidance with the corrected package metadata.
+
+### Validation
+- A fresh npm advisory scan reported one high-severity affected package before the update and zero reported vulnerabilities after the locked installation on Node 24.24.0.
+- No runtime authority, package version, publication behavior, or release tag change.
+
 ## v1.2.4 - 2026-12-26 - Maintainability, CI reproducibility, and usage documentation
 
 ### Changed
