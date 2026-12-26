@@ -8,6 +8,8 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [User guide](user-guide.md) | [Maintainer guide](maintainer-guide.md)
 
+**Audience:** prospective users, reviewers, and decision-makers deciding
+whether the application supports their workflow.
 This page distinguishes the project idea, the current local experience, and
 release evidence. A visible label or a passing check is not a permission grant.
 
@@ -70,7 +72,9 @@ The final tag targets `6734a5b3cc223c41288b14575ad40f6fcf23fb6f`; its source RC 
 `v1.0.0-rc.1`. The final review assets include the candidate bundle, asset manifest,
 checksums, SBOM, provenance, release notes, and a final README asset.
 
-The current `main` branch contains later maintenance changes. A simulated
+The [numbered change history](../../CHANGELOG.md) records later changes to
+the source checkout; those numbers do not describe newly published releases.
+The current source may differ from the published snapshot. A simulated
 release-preparation panel is not a live report of the GitHub release state.
 See [release closure evidence](../operations/post-v1-release-closure-phase-195.md)
 and [maintainer verification](maintainer-guide.md#preserve-release-evidence).

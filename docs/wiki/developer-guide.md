@@ -8,7 +8,7 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [Installation](installation.md) | [Maintainer guide](maintainer-guide.md)
 
-This guide is for contributors changing code, contracts, tests, or documentation.
+**Audience:** developers and contributors changing code, contracts, tests, or documentation.
 For a tour of the current product surface, complete the
 [first sample review](getting-started.md#your-first-review) first.
 
@@ -78,6 +78,31 @@ discipline: orchestration describes steps, domain logic makes decisions, and
 infrastructure wraps technical operations. Read the applicable instructions for
 the exact layer and size constraints rather than copying unrelated patterns.
 
+## Trace the Actual Review Fields
+
+The following names are TypeScript symbols and properties used by the current
+browser example, not environment variables, user-editable settings, or public
+Rust service endpoints. Use the exact spelling when searching source or tests.
+
+| UI control or evidence | Source symbol or field | Purpose |
+| --- | --- | --- |
+| Run Sample (`start-run`) | `startRun()` → `requestDeterministicStubRun(transport)` | Requests deterministic fixture state. |
+| Record Approval / Reject Draft (`approve-run` / `reject-run`) | `recordIntent(kind)` → `submitLocalOperatorIntent(transport, ...)` | Submits `kind`, `operatorId`, `targetRunId`, `targetCandidateId`, and `reason`. The local operator ID is `local-operator`, not authenticated user identity. |
+| Board state | `shellState` (`LocalOperatorShellState`) | Response projection from the in-memory transport; not an authoritative Rust ledger. |
+| Check Details / Run Status | `shellState.run.status` | `idle`, `stub_completed`, or `intent_recorded`. |
+| Check Details / Policy and Validation | `shellState.run.validation.policyStatus` / `validationStatus` | Fixture-specific check results. |
+| Check Details / Output Trust | `shellState.run.candidate.providerOutputTrusted` | Remains false for the local fixture. |
+| Activity / Decision History | `shellState.decisionLedger.records` | Records contain `intentKind` and `decisionId`; not a durable backup. |
+| Last Request | `feedback.status`, `feedback.reason` | Transport status and exact diagnostic; `accepted` is not task success. |
+| Review Notes and view options | `preferences.notes`, `preferences.tab`, `preferences.showDetails`, `preferences.expandedContext`, `preferences.showAllActivity` | Presentation-only `ReviewPreferences`; reset reloads the page. |
+
+Trace the flow in [main.ts](../../ui/src/main.ts), then
+[localOperatorShellTransport.ts](../../ui/src/api/localOperatorShellTransport.ts),
+[reviewModel.ts](../../ui/src/app/reviewModel.ts), and
+[reviewContent.ts](../../ui/src/app/reviewContent.ts). The individual request,
+draft and decision IDs bind this example's records; changing IDs to get a
+positive result would defeat the test.
+
 ## Make a Focused Change
 
 ### Browser wording, layout, or local behavior
@@ -128,6 +153,8 @@ wiki with advisory orientation frontmatter. Keep normative rules in governance,
 structural decisions in architecture/ADRs, active tasks in the current checklist,
 and accepted history in the changelog. The wiki explains those sources; it does
 not redefine them. Use relative links and define technical terms for users.
+Use a dated, three-part increment in the active changelog; do not accumulate
+work under a placeholder heading. See [maintainer version history](maintainer-guide.md#maintain-version-history).
 
 ## Run Focused Checks While Editing
 
@@ -184,6 +211,12 @@ It runs language checks, boundary/contract checks, artifact reproducibility,
 integrity evidence, bundle/preflight checks, UI tests, and Rust checks. Expect
 `All checks passed.` only at the end. A timeout or incomplete command is not a
 pass. Artifact steps require registry access for uncached dependencies.
+
+The wrapper reads `CARGO_TARGET_DIR` (defaults to `/tmp/ajentic-check-target`).
+Artifact builds set their own target directory and build environment, including
+`TZ=UTC`, `LC_ALL=C`, `CARGO_INCREMENTAL=0`, `SOURCE_DATE_EPOCH`, and the
+lower-case npm settings `npm_config_fetch_timeout` and `npm_config_fetch_retries`.
+These are build controls, not runtime application configuration.
 
 Individual internal evidence checks are available without dispatching publication:
 

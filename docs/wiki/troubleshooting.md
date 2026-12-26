@@ -8,6 +8,10 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [First review](getting-started.md) | [Developer guide](developer-guide.md)
 
+**Audience:** operators and technical support. The first sections require
+no terminal; [Installation and Startup](#installation-and-startup) is for
+installers and developers.
+
 Start with what you can see. Keep the exact message and the steps before it;
 you do not need to diagnose the code to report a useful problem.
 
@@ -35,7 +39,7 @@ value. Open the nearby details and keep that value in your report. The workspace
 shows a recorded choice in the footer and Activity / Decision History; the raw
 value `intent_recorded` remains available through Show Details and Check Details.
 
-**Needs attention**, **Rejected**, or **Preparation blocked** means you should
+**Need Attention**, **Rejected**, or **Preparation blocked** means you should
 read the specific reason rather than continue as though everything passed.
 Release-preparation panels can be incomplete even while the basic sample works.
 See [status explanations](user-guide.md#read-statuses-without-guessing).
@@ -76,7 +80,8 @@ The following section is for the person running terminal commands.
 | Node preflight fails | Check `node --version` in the same shell. Use the supported 22.x or 24.x floor in the installation guide, not an unsupported newer major. |
 | Dependency download times out | Check registry connectivity and the reported timeout, then retry when connectivity is restored. Do not delete the lockfile to work around it. |
 | TypeScript or Ajv cannot be found | Run the locked `npm ci --prefix ui` setup before build or schema commands. |
-| Port 5173 is occupied | Identify the existing process and stop it only if it is yours and no longer needed. The current dev script has a fixed port. |
+| Port 5173 is occupied | Identify the existing process and stop it only if it is yours and no longer needed. The current dev script has a fixed port, not a `PORT` environment setting. |
+| Cargo writes output into an unexpected directory | Check `CARGO_TARGET_DIR` in the same shell. The full-check wrapper defaults to `/tmp/ajentic-check-target`. |
 | Edits do not appear | Stop and restart the dev command to recompile, then refresh. There is no hot reload. |
 | `cargo`, `rustfmt`, or `clippy` is missing | Install the Rust toolchain/components for the core path; they are not required merely to view an already running UI. |
 | Full check rejects a dirty tree | Inspect `git status --short`; commit intended changes on your branch and preserve unrelated work. |
@@ -93,6 +98,11 @@ Include the page or command, expected result, actual result, exact error text,
 and smallest repeatable sequence. For developers, include the branch/commit,
 runtime versions, and failed Actions URL when applicable. Note whether the
 problem is in the local simulation or a separate Rust test.
+
+For a sample review report, include the Run Status, Last Request, and Decision
+History value; for the optional provider exercise, preserve the exact
+`provider_execution_result_id_mismatch` reason rather than changing IDs.
+Do not describe a raw `accepted` transport status as independently verified output.
 
 Remove credentials, private paths, personal data, and confidential content.
 Do not post environment dumps or tokens. Use the repository's

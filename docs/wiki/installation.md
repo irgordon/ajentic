@@ -8,6 +8,7 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [First review](getting-started.md) | [Setup problems](troubleshooting.md)
 
+**Audience:** local installers, technical support, and developers.
 This page is for the person setting up the local example. Once it is running,
 a non-technical user can follow [Getting started](getting-started.md) without
 using a terminal. A terminal is an application where you type setup commands.
@@ -53,15 +54,20 @@ The Rust CLI is a command-line interface: a program used by typing commands
 rather than clicking browser controls. For core development and full validation, use the
 [official Rust installation guide](https://rust-lang.org/tools/install/) and
 [Python downloads](https://www.python.org/downloads/) if those tools are missing.
-With a rustup-managed toolchain, install its check components:
+With a rustup-managed toolchain, install the CI-matched release and its check
+components. Select it for the cloned checkout (not as a global default):
 
 ```sh
-rustup component add rustfmt clippy
-cargo --version
-rustc --version
+rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy
+cargo +1.101.0 --version
+rustc +1.101.0 --version
 python3 --version
 bash --version
 ```
+
+After cloning and entering `ajentic`, use
+`rustup override set 1.101.0` to select this toolchain for normal Cargo commands
+in that checkout. The browser-only setup does not need Rust.
 
 CI uses exact Node, Python and Rust versions (Rust 1.101.0 with rustfmt and
 Clippy). See the [developer guide](developer-guide.md#toolchain-and-validation-limits)
@@ -124,6 +130,19 @@ or icon scripts from another website.
 **Setup is complete when the page loads, not when a terminal merely starts a
 command.** Follow [Your first review](getting-started.md#your-first-review) to
 create and inspect the sample. No provider credentials are required.
+
+## Configuration Names You May See
+
+| Exact Name | What It Controls | Who Needs It |
+| --- | --- | --- |
+| `CARGO_TARGET_DIR` | Cargo build output directory; the full-check wrapper defaults it to `/tmp/ajentic-check-target`. | Developers running Rust checks |
+| `PATH` | The shell's list of directories for locating commands such as `node`, `npm`, and `cargo`. | Anyone installing tools |
+| `SOURCE_DATE_EPOCH` | Optional build timestamp input used by the reproducibility tooling, in Unix seconds. | Maintainers investigating artifacts |
+
+No AJENTIC-specific environment variable, model selection, API key, port
+override, or provider endpoint is required or exposed by the local browser
+startup command. Its address and port are fixed by `ui/package.json`. Do not
+set an invented `AJENTIC_*` variable or use a public bind address.
 
 ## Optional Rust CLI Check
 
