@@ -11,8 +11,7 @@ fn valid_boundary() -> LocalDeploymentCandidateBoundary {
             phase_114_policy_governance_evidence:
                 "docs/operations/policy-governance-versioning-phase-114.md".to_string(),
             phase_115_security_audit_evidence:
-                "docs/operations/security-threat-model-abuse-case-audit-phase-115.md"
-                    .to_string(),
+                "docs/operations/security-threat-model-abuse-case-audit-phase-115.md".to_string(),
             storage_configuration_reference: "phase-113-storage-configuration".to_string(),
             recovery_handoff_reference: "phase-112-recovery-handoff".to_string(),
         },
@@ -150,9 +149,7 @@ fn phase_116_required_identity_evidence_risk_and_review_fields_reject() {
         .clear();
     assert!(validate_local_deployment_candidate_boundary(&boundary)
         .reasons
-        .contains(
-            &LocalDeploymentCandidateReason::MissingPhase115SecurityAuditEvidenceReference
-        ));
+        .contains(&LocalDeploymentCandidateReason::MissingPhase115SecurityAuditEvidenceReference));
 
     let mut boundary = valid_boundary();
     boundary.residual_risk_acknowledgement.acknowledged = false;
@@ -262,21 +259,15 @@ fn phase_116_authority_and_release_claims_reject() {
                 boundary.authority_denials.release_artifact_created = true
             }
             "installer_enabled" => boundary.authority_denials.installer_enabled = true,
-            "update_channel_enabled" => {
-                boundary.authority_denials.update_channel_enabled = true
-            }
+            "update_channel_enabled" => boundary.authority_denials.update_channel_enabled = true,
             "signing_enabled" => boundary.authority_denials.signing_enabled = true,
             "publishing_enabled" => boundary.authority_denials.publishing_enabled = true,
-            "github_release_created" => {
-                boundary.authority_denials.github_release_created = true
-            }
+            "github_release_created" => boundary.authority_denials.github_release_created = true,
             "release_tag_created" => boundary.authority_denials.release_tag_created = true,
             "production_deployment_enabled" => {
                 boundary.authority_denials.production_deployment_enabled = true
             }
-            "public_release_enabled" => {
-                boundary.authority_denials.public_release_enabled = true
-            }
+            "public_release_enabled" => boundary.authority_denials.public_release_enabled = true,
             "public_use_approved" => boundary.authority_denials.public_use_approved = true,
             "production_human_use_approved" => {
                 boundary.authority_denials.production_human_use_approved = true
@@ -288,9 +279,7 @@ fn phase_116_authority_and_release_claims_reject() {
                 boundary.authority_denials.release_candidate_approved = true
             }
             "readiness_approved" => boundary.authority_denials.readiness_approved = true,
-            "provider_trust_granted" => {
-                boundary.authority_denials.provider_trust_granted = true
-            }
+            "provider_trust_granted" => boundary.authority_denials.provider_trust_granted = true,
             "provider_output_promoted" => {
                 boundary.authority_denials.provider_output_promoted = true
             }

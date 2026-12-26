@@ -121,8 +121,7 @@ fn recovery_request_requires_ledger_bytes() {
 }
 #[test]
 fn recovery_rejects_malformed_ledger_bytes() {
-    let report =
-        prepare_application_recovery_candidate(recovery_request(b"not-envelope".to_vec()));
+    let report = prepare_application_recovery_candidate(recovery_request(b"not-envelope".to_vec()));
     assert_eq!(report.reason, ApplicationRecoveryReason::LedgerMalformed);
 }
 #[test]
@@ -585,7 +584,9 @@ fn recovery_acceptance_mutates_authority_returns_false() {
 }
 #[test]
 fn risky_candidate_bytes_cannot_trigger_authority() {
-    let bytes=b"accepted trusted promote recover global state repair replay append ledger execute action".to_vec();
+    let bytes =
+        b"accepted trusted promote recover global state repair replay append ledger execute action"
+            .to_vec();
     let report = accept_recovery_candidate_for_in_memory_use(acceptance_request(
         acceptance_candidate(bytes),
     ));
@@ -625,8 +626,7 @@ fn export_bundle_bytes() -> Vec<u8> {
 
 #[test]
 fn export_bundle_bytes_cannot_decode_as_recovery_candidate() {
-    let report =
-        prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
+    let report = prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
     assert_eq!(report.status, ApplicationRecoveryStatus::Rejected);
     assert_eq!(report.reason, ApplicationRecoveryReason::LedgerMalformed);
     assert!(report.candidate.is_none());
@@ -634,8 +634,7 @@ fn export_bundle_bytes_cannot_decode_as_recovery_candidate() {
 
 #[test]
 fn export_bundle_bytes_are_not_ledger_state() {
-    let report =
-        prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
+    let report = prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
     assert_ne!(
         report.reason,
         ApplicationRecoveryReason::CandidatePreparedFromVerifiedLedgerBytes
@@ -645,8 +644,7 @@ fn export_bundle_bytes_are_not_ledger_state() {
 
 #[test]
 fn export_bundle_bytes_are_not_recovery_input() {
-    let report =
-        prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
+    let report = prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
     assert_eq!(report.status, ApplicationRecoveryStatus::Rejected);
     assert!(!report.recovers_application_state);
     assert!(!report.promotes_recovered_state);
@@ -654,8 +652,7 @@ fn export_bundle_bytes_are_not_recovery_input() {
 
 #[test]
 fn export_bundle_bytes_are_not_replay_repair_evidence() {
-    let report =
-        prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
+    let report = prepare_application_recovery_candidate(recovery_request(export_bundle_bytes()));
     assert_eq!(report.status, ApplicationRecoveryStatus::Rejected);
     assert!(!report.repairs_replay);
 }
