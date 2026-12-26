@@ -77,6 +77,36 @@ function summarizeResults(results, expectedTotal) {
 
 const tests = [
   {
+    name: 'lifetimes do not hide filesystem operations',
+    run: async () => {
+      const files = makeBaseFiles();
+      files['core/src/execution/mod.rs'] += "fn leak<'a>(x: &'a str) { std::fs::read_to_string(x); }";
+      await withCase(files, async (_root, issues) => expectFailContains(issues, "std::fs", 'lifetime'));
+    },
+  },
+  {
+    name: 'rustix scoped to exact platform path',
+    run: async () => {
+      const files = makeBaseFiles();
+      files['core/src/authority/identity/platform.rs'] = 'use rustix::net; fn f() { let _ = net::AddressFamily::UNIX; }';
+      await withCase(files, async (_root, issues) => expectPass(issues, 'platform rustix'));
+      files['core/src/execution/mod.rs'] += 'use rustix::net;';
+      await withCase(files, async (_root, issues) => expectFailContains(issues, 'rustix is only allowed', 'outside platform'));
+    },
+  },
+  {
+    name: 'platform cannot bind IP sockets or use filesystem fixture APIs',
+    run: async () => {
+      const files = makeBaseFiles();
+      files['core/src/authority/identity/platform.rs'] = 'fn f() { let _ = rustix::net::AddressFamily::INET; std::fs::read_to_string("x"); }';
+      await withCase(files, async (_root, issues) => {
+        expectFailContains(issues, 'Unix sequence-packet', 'IP sockets');
+        expectFailContains(issues, 'std::fs', 'fixture IO in production');
+      });
+    },
+  },
+
+  {
     name: 'expected-pass: module-only api mod is accepted',
     run: async () => {
       await withCase(makeBaseFiles(), async (_root, issues) => {

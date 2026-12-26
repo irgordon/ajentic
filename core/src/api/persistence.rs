@@ -73,6 +73,17 @@ pub fn read_trial_session_evidence_record(
     })
 }
 
+/// Persist validated local rehearsal evidence; this does not authorize release.
+pub(super) fn persist_release_artifact_dry_package(
+    package: &ReleaseArtifactDryPackage,
+    caller_provided_path: &std::path::Path,
+) -> Result<(), Vec<ReleaseArtifactDryPackageValidationError>> {
+    validate_release_artifact_dry_package(package)?;
+    let serialized = serialize_release_artifact_dry_package(package)?;
+    std::fs::write(caller_provided_path, serialized)
+        .map_err(|_| vec![ReleaseArtifactDryPackageValidationError::MalformedDryPackageInput])
+}
+
 pub fn write_release_dry_package_checksum_provenance(
     evidence: &ReleaseDryPackageChecksumProvenanceEvidence,
     caller_provided_path: &std::path::Path,

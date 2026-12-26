@@ -1,0 +1,83 @@
+[
+  {
+    "name": "bitflags",
+    "version": "2.13.2",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "LICENSE-MIT",
+    "license_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+    "crate_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+  },
+  {
+    "name": "errno",
+    "version": "0.3.15",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "LICENSE-MIT",
+    "license_sha256": "8764a597675778ddfd4e25f81b08a05dbcf089ac05662df7613fe67f150e3aa2",
+    "crate_sha256": "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+  },
+  {
+    "name": "libc",
+    "version": "0.2.192",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "LICENSE-MIT",
+    "license_sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e",
+    "crate_sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+  },
+  {
+    "name": "linux-raw-sys",
+    "version": "0.12.1",
+    "declared_license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "reviewed_license": "MIT",
+    "license_file": "LICENSE-MIT",
+    "license_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "crate_sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+  },
+  {
+    "name": "rustix",
+    "version": "1.1.7",
+    "declared_license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "reviewed_license": "MIT",
+    "license_file": "LICENSE-MIT",
+    "license_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "crate_sha256": "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+  },
+  {
+    "name": "windows-link",
+    "version": "0.101.0",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "license-mit",
+    "license_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "crate_sha256": "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+  },
+  {
+    "name": "windows-link",
+    "version": "0.2.1",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "license-mit",
+    "license_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "crate_sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.101.0",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "license-mit",
+    "license_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "crate_sha256": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "declared_license": "MIT OR Apache-2.0",
+    "reviewed_license": "MIT",
+    "license_file": "license-mit",
+    "license_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "crate_sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+  }
+]
