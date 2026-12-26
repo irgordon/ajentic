@@ -12,7 +12,7 @@ It is not architecture.
 
 It is not a roadmap.
 
-Authoritative rules live in `docs/governance/` and, after Phase 0, in `GOVERNANCE.md`.
+Authoritative rules live in `docs/governance/GOVERNANCE.md` and its subordinate governance documents. Structural authority lives in `docs/architecture/ARCHITECTURE.md`.
 
 ## Operating posture
 
@@ -25,6 +25,10 @@ Do not create new document categories.
 Do not move rules into README, examples, scripts, workflows, memory, or UI.
 
 Do not treat generated or model-produced output as trusted.
+
+Use exact repository paths when referencing functions, types, or source locations in task instructions and review findings.
+
+Do not reintroduce retired scaffold generators or alternate repository trees. Keep duplicated contract representations explicitly mapped or validated against their canonical schema.
 
 ## Task discipline
 
