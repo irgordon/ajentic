@@ -88,7 +88,8 @@ to publish packages, install services, deploy, sign, or notarize new artifacts.
 Schema checks establish data shape, not factual truth. Payload fixtures cover
 5 of 22 schemas; 17 are explicitly compile-only. Reproducibility checks compare
 builds within their configured environment, not across every toolchain or OS.
-There is no dedicated dependency vulnerability-audit gate.
+Required CI scans both locked Rust and npm dependencies against current
+advisories. A passing scan covers known reported findings, not unknown flaws.
 
 Previously reviewed outcome aggregation, caller-supplied claim support,
 reference/digest pairing, and independent-observation concerns remain follow-up

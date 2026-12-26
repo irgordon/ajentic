@@ -55,6 +55,26 @@ class WorkflowPinTests(unittest.TestCase):
                 for action, sha in ACTION_REF.findall(source):
                     self.assertEqual(refs.setdefault(action, sha), sha, action)
 
+    def test_required_dependency_audits_are_unconditional(self):
+        source = (WORKFLOW_DIR / "ci.yml").read_text(encoding="utf-8")
+        jobs = dict((match.group(1), match.group(2)) for match in re.finditer(
+            r"^  ([\w-]+):\n(.*?)(?=^  [\w-]+:\n|\Z)", source, re.M | re.S
+        ))
+        for job, step_name, requirements in (
+            ("rust", "Audit locked Rust dependencies against fresh RustSec advisories",
+             ("sha256sum --check", "--file", "--db", "--deny warnings")),
+            ("schemas", "Audit locked npm dependencies including development dependencies",
+             ("npm audit --prefix ui", "--include=dev", "--audit-level=low")),
+        ):
+            with self.subTest(job=job):
+                self.assertRegex(jobs["full-check"], rf"(?m)^      - {job}$")
+                steps = re.split(r"(?=^      - )", jobs[job], flags=re.M)
+                audit = [step for step in steps if step.startswith(f"      - name: {step_name}\n")]
+                self.assertEqual(len(audit), 1)
+                self.assertNotRegex(audit[0], r"(?m)^        (if|continue-on-error):")
+                for requirement in requirements:
+                    self.assertIn(requirement, audit[0])
+
     def test_floating_action_and_runner_are_rejected(self):
         fixture = """name: fixture
 jobs:

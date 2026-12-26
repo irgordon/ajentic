@@ -108,10 +108,22 @@ Builds prefer existing npm cache entries but allow registry retrieval when entri
 are missing. Cache availability is an optimization, never a prerequisite for a
 clean Actions runner. Audit/funding requests are excluded from artifact builds
 because they add unrelated network work; this is not a vulnerability-scan result.
-There is currently no dedicated dependency vulnerability-audit gate elsewhere in
-the workflows. The license-inventory gate below is not its replacement and does
-not assert that dependencies are vulnerability-free. A vulnerability-audit gate
-remains a separate follow-up decision.
+At initial adoption there was no dedicated dependency vulnerability-audit gate.
+The license-inventory gate below is not its replacement and does not assert that
+dependencies are vulnerability-free.
+
+The dependency-security follow-up adds independent, mandatory scans to the
+existing required Rust and Schemas jobs. Rust uses the official RustSec
+cargo-audit 0.23.0 Linux x86-64 binary with the SHA-256 recorded in `ci.yml`
+(from the upstream GitHub release), a fresh advisory database, the explicit
+locked Cargo input, and warnings denied. npm scans the locked development
+closure at the low severity floor. Both reject failed execution; neither is
+allowed to be skipped or treated as optional. The existing aggregate gate still
+requires both jobs to pass. The tool release is MIT OR Apache-2.0; it is an
+external CI validation tool, not a project dependency. Advisory databases are
+intentionally current rather than immutable so that new disclosures can block
+future changes; outages block the gate instead of becoming a passing result.
+The scan is separate from deterministic artifact assembly and license review.
 
 The P3 maintainability and reproducibility follow-up replaces floating workflow
 inputs with explicit pins. The successful post-P2 main run at `e7f83e4` established

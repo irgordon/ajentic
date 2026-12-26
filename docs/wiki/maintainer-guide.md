@@ -164,10 +164,13 @@ have their own OFL/ISC/MIT terms; they do not become MIT-only because the projec
 is MIT-licensed. The package-oriented SBOM is not a substitute for that asset
 inventory. Builds copy reviewed assets without remote font loading.
 
-There is no dedicated vulnerability-audit gate. Install-time `--no-audit` is a
-network/performance choice, not a security review. Assess current advisories
-separately and record findings and compatibility tradeoffs rather than implying
-the license check performed that work.
+Required CI includes a RustSec advisory scan of `core/Cargo.lock` in the Rust
+job and `npm audit --prefix ui --include=dev --audit-level=low` in the Schemas
+job. Scanner download or advisory retrieval failures and reported findings
+block the corresponding job. RustSec uses a fresh advisory database and rejects
+warnings; npm includes development dependencies. Install-time `--no-audit` is
+only a network/performance choice for the deterministic build. Neither a
+passing advisory scan nor a license check proves that no vulnerability exists.
 
 Direct workflow Action references and the Rust, Python and Node versions are
 explicitly pinned. Review updates to these pins together and test both supported

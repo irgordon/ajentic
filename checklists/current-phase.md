@@ -14,9 +14,18 @@ Scope: patch the existing Ajv development dependency resolution without adding a
 - [x] Resolve only `fast-uri` to 3.1.9 within the existing Ajv constraint. Inspect the installed BSD-3-Clause notice and refresh the inventory with its reviewed SHA-256.
 - [x] Repeat the audit after locked installation: zero reported vulnerabilities across seven dependencies, exit 0.
 - [x] Pass all 15 schema validator tests, compile 22 schemas and verify 10 payload cases; pass five focused dependency-license tests covering all seven locked packages and negative controls.
-- [ ] Pass all independent current-head GitHub Actions checks, including unchanged bundled-asset checks, before recording final acceptance.
+- [x] PASS: PR #310 head `d38655809c7ecd5cf028b8792846e45d0a1d10b2` passed all nine checks (CI `51917174958`, reproducibility `51917174948`, memory `51917174965`). Protected squash merge `c740e0914b9eb48f3956d2f4b56ff5c4cdfea278` has identical tree `a37ec3c3256665ac11d5581d649fc9c833d9f3a9` and all nine post-merge checks passed (CI `51917662284`, reproducibility `51917662229`, memory `51917662220`).
 - The mandatory ongoing dependency-scan gate is separate infrastructure work; this single advisory scan is not proof of future safety or release approval.
 
+
+## Mandatory Dependency Advisory Scans
+
+Scope: enforce current Rust and npm dependency advisories inside the existing read-only required CI jobs. No new project dependency, publication trigger, or acceptance for the ingress candidate.
+
+- [x] Select the official checksum-published RustSec cargo-audit 0.23.0 binary; verify CLI support for an explicit lockfile, fresh database, and warnings-denied policy. Use npm's existing lockfile scanner including development dependencies and low severity findings.
+- [x] Preserve all existing CI job identities and add a fail-closed regression for the audit steps and aggregate prerequisites. Pass local workflow pin tests, YAML parsing and shell syntax checks.
+- [ ] Pass independent current-head CI including: RustSec checksum and fresh scan; npm advisories; complete nine-check gate. Record exact head and job evidence before acceptance.
+- [ ] Verify the normal protected merge and post-merge CI. No release follows automatically from a clean scan.
 
 ## File Review Workspace Follow-up
 
