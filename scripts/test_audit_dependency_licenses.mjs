@@ -8,7 +8,9 @@ const REVIEW = { path: 'node_modules/fixture', version: '1.0.0', declared_licens
 
 test('installed dependency licenses match the complete reviewed inventory', () => {
   const rows = auditDependencyLicenses();
-  assert.equal(rows.find(row => row.package === 'fast-uri@3.0.1').reviewed, 'BSD-3-Clause');
+  const uri = rows.find(row => row.package === 'fast-uri@3.1.9');
+  assert.equal(uri.declared, 'BSD-3-Clause');
+  assert.equal(uri.reviewed, 'BSD-3-Clause');
 });
 
 test('a new locked dependency requires a license review', () => {

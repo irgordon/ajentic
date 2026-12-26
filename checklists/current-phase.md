@@ -6,6 +6,18 @@ mutation_path: checklist_revision
 
 # Phase 197.2 - Task Outcome Evidence Binding
 
+## Narrow Dependency Security Follow-up
+
+Scope: patch the existing Ajv development dependency resolution without adding a dependency or changing runtime authority.
+
+- [x] Reproduce the advisory finding with `npm audit --prefix ui --audit-level=low --json`: locked `fast-uri@3.0.1`, one high-severity affected package, exit 1.
+- [x] Resolve only `fast-uri` to 3.1.9 within the existing Ajv constraint. Inspect the installed BSD-3-Clause notice and refresh the inventory with its reviewed SHA-256.
+- [x] Repeat the audit after locked installation: zero reported vulnerabilities across seven dependencies, exit 0.
+- [x] Pass all 15 schema validator tests, compile 22 schemas and verify 10 payload cases; pass five focused dependency-license tests covering all seven locked packages and negative controls.
+- [ ] Pass all independent current-head GitHub Actions checks, including unchanged bundled-asset checks, before recording final acceptance.
+- The mandatory ongoing dependency-scan gate is separate infrastructure work; this single advisory scan is not proof of future safety or release approval.
+
+
 ## File Review Workspace Follow-up
 
 - [x] Resolve the Owner-selected design and typography refinement.
