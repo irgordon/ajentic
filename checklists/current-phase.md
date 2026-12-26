@@ -24,8 +24,17 @@ Scope: enforce current Rust and npm dependency advisories inside the existing re
 
 - [x] Select the official checksum-published RustSec cargo-audit 0.23.0 binary; verify CLI support for an explicit lockfile, fresh database, and warnings-denied policy. Use npm's existing lockfile scanner including development dependencies and low severity findings.
 - [x] Preserve all existing CI job identities and add a fail-closed regression for the audit steps and aggregate prerequisites. Pass local workflow pin tests, YAML parsing and shell syntax checks.
-- [ ] Pass independent current-head CI including: RustSec checksum and fresh scan; npm advisories; complete nine-check gate. Record exact head and job evidence before acceptance.
-- [ ] Verify the normal protected merge and post-merge CI. No release follows automatically from a clean scan.
+- [x] PASS: PR #311 head `674fc5089e12d100fc972ad724457e828738e6d0` passed nine checks (CI `51918611002`, reproducibility `51918611027`, memory `51918610958`), including checksum-verified cargo-audit 0.23.0, 1,691 fresh RustSec advisories, and npm zero reported vulnerabilities.
+- [x] Protected squash merge `ac6d3c126daadc967d3586b67b90d5fa62be6600` has identical tree `b961ee10eb10bf0fe38f10e2e37797749d66b53a`; all nine post-merge checks passed (CI `51919093362`, reproducibility `51919093372`, memory `51919093347`). No release follows automatically from a clean scan.
+
+## Generated Artifact Tracking Cleanup
+
+Scope: remove the 24 existing tracked Rust build products under `core/target/` without deleting local working output and prevent new tracked generated or local-only paths.
+
+- [x] Inventory the 24 tracked generated files on the current main baseline (66,569 bytes); confirm existing target ignore rules.
+- [x] Add Git-index inspection to the existing structure gate, requiring the repository root. Pass all eight structure tests including tracked artifacts, ordinary untracked build files, a missing Git index, and a parent-repository mismatch.
+- [x] Reproduce failure for all 24 actual path names in a temporary Git fixture; remove them from the index and verify the gate passes while the generated working files remain.
+- [ ] Verify deletion of exactly the 24 listed paths from the candidate tree and pass all nine independent CI gates before protected merge.
 
 ## File Review Workspace Follow-up
 
