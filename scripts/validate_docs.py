@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 import re
 import sys
@@ -56,6 +57,11 @@ LOCATION_EXPECTED = [
 OPERATIONS_PROCEDURAL_NAME_MARKERS = (
     "template",
     "checklist",
+)
+
+CHANGELOG_VERSION_HEADING = re.compile(
+    r"^## v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r" - ([0-9]{4}-[0-9]{2}-[0-9]{2})(?: - .+)?$"
 )
 
 CHANGELOG_FUTURE_PATTERNS = [
@@ -200,6 +206,35 @@ def check_patterns(path: Path, patterns: list[str], message: str) -> None:
             fail(f"{path}: {message}; matched pattern {pattern!r}")
 
 
+def check_changelog(path: Path, *, active: bool) -> None:
+    text = body_text(path)
+    if re.search(r"\bunreleased\b", text, re.IGNORECASE):
+        fail(f"{path}: unnumbered changelog placeholder is not allowed")
+
+    if not active:
+        return
+
+    headings = [line for line in text.splitlines() if re.match(r"^##\s", line)]
+    if not headings:
+        fail(f"{path}: at least one numbered changelog entry is required")
+        return
+
+    previous: tuple[int, ...] | None = None
+    for heading in headings:
+        match = CHANGELOG_VERSION_HEADING.fullmatch(heading)
+        if match is None:
+            fail(f"{path}: expected three-part version and date, found {heading!r}")
+            continue
+        version = tuple(int(part) for part in match.groups()[:3])
+        if previous is not None and version >= previous:
+            fail(f"{path}: changelog versions must be unique and strictly descending: {heading!r}")
+        previous = version
+        try:
+            date.fromisoformat(match.group(4))
+        except ValueError:
+            fail(f"{path}: invalid changelog date: {heading!r}")
+
+
 def check_agents_navigation(path: Path) -> None:
     text = read_text(path)
     if len(text.splitlines()) > AGENTS_MAX_LINES:
@@ -342,6 +377,10 @@ for path in markdown_files:
 
     if path_text == "CHANGELOG.md":
         check_patterns(path, CHANGELOG_FUTURE_PATTERNS, "changelog must not contain future planning language")
+        check_changelog(path, active=True)
+
+    if path_text.startswith("docs/changelog/"):
+        check_changelog(path, active=False)
 
     if path_text.startswith("docs/roadmap/"):
         check_patterns(path, ROADMAP_COMPLETION_PATTERNS, "roadmap must not record completed work")
