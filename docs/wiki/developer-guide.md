@@ -61,8 +61,11 @@ not a replacement for current behavior.
 
 ## Preserve the Ownership Boundaries
 
-Consult [governance](../governance/GOVERNANCE.md) and [AGENTS.md](../../AGENTS.md)
-before making changes. The important division is:
+Consult [governance](../governance/GOVERNANCE.md), the
+[phase execution contract](../governance/phase-execution-contract.md),
+[repository instructions](../../.github/instructions/repository.instructions.md),
+and the [active checklist](../../checklists/current-phase.md) before making
+changes. [AGENTS.md](../../AGENTS.md) is the navigation index. The important division is:
 
 - Rust owns authoritative runtime decisions, state, policy, validation, and
   execution boundaries.
@@ -249,8 +252,14 @@ have 600 seconds. Fetches use 15 seconds with one retry. Record actual cold-runn
 timings before treating those values as proven capacity limits.
 
 Schema compilation covers all 22 schemas; payload cases cover 5, with 17 declared
-compile-only gaps. The development-license inventory is not a vulnerability scan.
-There is no dedicated dependency vulnerability-audit gate. Read
+compile-only gaps. The development-license inventory is not a vulnerability scan. Required CI
+now checks current advisories in the Rust and Schemas jobs: checksum-verified
+cargo-audit 0.23.0 against `core/Cargo.lock`, and
+`npm audit --prefix ui --include=dev --audit-level=low`. These checks require
+current advisory data; an unavailable scanner or advisory source is a failed
+gate. The local `./scripts/check.sh` does not replace these network-dependent
+CI checks. The structure validator also rejects tracked build output and
+local-only files; untracked generated files can remain in the checkout. Read
 [ADR 001](../architecture/adr-001-independent-validation.md) for the rationale,
 pins, shipped-license discrepancy, and remaining assurance gaps.
 
