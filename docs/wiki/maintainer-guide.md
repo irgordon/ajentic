@@ -172,6 +172,11 @@ warnings; npm includes development dependencies. Install-time `--no-audit` is
 only a network/performance choice for the deterministic build. Neither a
 passing advisory scan nor a license check proves that no vulnerability exists.
 
+Repository structure validation also inspects the actual checkout's Git index.
+Local build products and caches can exist without blocking validation when
+untracked; committing them fails the structure gate. Run validation from the
+repository root, not an extracted archive or a parent repository.
+
 Direct workflow Action references and the Rust, Python and Node versions are
 explicitly pinned. Review updates to these pins together and test both supported
 Node lines when changing their floors. Hosted Ubuntu 24.04 image revisions and

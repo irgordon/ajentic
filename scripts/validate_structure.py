@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(".")
@@ -83,6 +84,28 @@ def should_ignore(path: Path) -> bool:
     return path.name in IGNORED_FILE_NAMES or any(
         part in IGNORED_DIR_NAMES for part in path.parts
     )
+
+
+def validate_tracked_generated_paths() -> None:
+    try:
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            check=True, stdout=subprocess.PIPE, text=True,
+        ).stdout.strip()
+        if Path(top).resolve() != ROOT.resolve():
+            fail("Unable to inspect tracked generated paths: expected repository root")
+            return
+        result = subprocess.run(
+            ["git", "ls-files", "--cached", "-z"],
+            check=True, stdout=subprocess.PIPE,
+        )
+        names = result.stdout.decode("utf-8").split("\0")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        fail(f"Unable to inspect tracked generated paths: {error}")
+        return
+    for name in sorted(set(filter(None, names))):
+        if should_ignore(Path(name)):
+            fail(f"{name}: generated or local-only file must not be tracked")
 
 
 def iter_files(root: Path, pattern: str = "*"):
@@ -200,6 +223,8 @@ def parse_frontmatter(path: Path) -> dict[str, str]:
 
     return {}
 
+
+validate_tracked_generated_paths()
 
 for filename in sorted(REQUIRED_ROOT_FILES):
     if not Path(filename).is_file():

@@ -11,6 +11,16 @@ The published GitHub release remains [v1.0.0](https://github.com/irgordon/ajenti
 Dates record the original phase evidence or the UTC merge date for PR-based entries.
 Pre-v1 active phase records are mapped to `v0.<phase>.<patch>` (base phase = patch 0), with unique patches for out-of-band records. Their original phase names and evidence remain in the body. The older [changelog archives](docs/changelog/) preserve their original historical labels.
 
+## v1.2.7 - 2026-12-26 - Generated artifact tracking cleanup
+
+### Changed
+- Remove 24 previously tracked Rust build products under core/target; retain ordinary untracked local build output and existing ignore rules.
+- Make repository structure validation reject tracked generated and local-only paths using the current repository Git index. Require the actual repository root rather than a parent checkout.
+- Add four focused negative and positive tracking regressions.
+
+### Notes
+- No runtime behavior, package versions, release tag, or publication change.
+
 ## v1.2.6 - 2026-12-26 - Mandatory dependency advisory checks
 
 ### Security
