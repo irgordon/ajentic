@@ -34,7 +34,17 @@ Scope: remove the 24 existing tracked Rust build products under `core/target/` w
 - [x] Inventory the 24 tracked generated files on the current main baseline (66,569 bytes); confirm existing target ignore rules.
 - [x] Add Git-index inspection to the existing structure gate, requiring the repository root. Pass all eight structure tests including tracked artifacts, ordinary untracked build files, a missing Git index, and a parent-repository mismatch.
 - [x] Reproduce failure for all 24 actual path names in a temporary Git fixture; remove them from the index and verify the gate passes while the generated working files remain.
-- [ ] Verify deletion of exactly the 24 listed paths from the candidate tree and pass all nine independent CI gates before protected merge.
+- [x] PASS: PR #312 head `361af32dd31a61eb909dd434ab80c54bc1d123ca` deleted exactly the 24 listed files and passed all nine checks (CI `51920038490`, reproducibility `51920038476`, memory `51920038494`). Protected squash merge `147cbe21879866aa2c94357be265e54a60a7b5d4` has identical tree `4fcecb67ee5686bed7c7ae879415697498a44e51` with zero tracked entries under core/target; all nine post-merge checks passed (CI `51920522191`, reproducibility `51920522332`, memory `51920522192`).
+
+## README and Audience Guide Refresh
+
+Scope: documentation only; retain the current local sample and implementation limits. No acceptance of the ingress candidate or release authorization.
+
+- [x] Inspect current browser controls, transport and notes behavior, source version, validation workflow and published release status.
+- [x] Simplify the README and wiki introduction for new users; retain separate first-use, installation, developer and maintainer guides.
+- [x] Correct stale developer and maintainer validation/version guidance and align the bundled help with the rejected combined provider exercise.
+- [x] In a partial fixture containing the live documentation and validators, pass documentation boundary checks, all 10 bundled help pages, 122 relative link paths against the live tree, and 17 fragment checks.
+- [ ] Pass all nine independent current-head CI checks before normal merge.
 
 ## File Review Workspace Follow-up
 

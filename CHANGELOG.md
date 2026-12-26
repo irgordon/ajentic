@@ -11,6 +11,16 @@ The published GitHub release remains [v1.0.0](https://github.com/irgordon/ajenti
 Dates record the original phase evidence or the UTC merge date for PR-based entries.
 Pre-v1 active phase records are mapped to `v0.<phase>.<patch>` (base phase = patch 0), with unique patches for out-of-band records. Their original phase names and evidence remain in the body. The older [changelog archives](docs/changelog/) preserve their original historical labels.
 
+## v1.2.8 - 2026-12-26 - Audience documentation and current validation guidance
+
+### Changed
+- Keep the root README a plain-language introduction and pointer to the existing wiki; explain the built-in local sample, temporary notes, and current limits.
+- Clarify the first-review path and align bundled help with the known rejected combined provider exercise.
+- Correct developer and maintainer guidance for mandatory dependency scans, tracked build artifacts, exact post-merge validation, and source versus published versions.
+
+### Notes
+- Documentation only; no application behavior, dependency, package version, release tag, or publication change.
+
 ## v1.2.7 - 2026-12-26 - Generated artifact tracking cleanup
 
 ### Changed
