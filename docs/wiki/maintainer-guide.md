@@ -164,10 +164,11 @@ network/performance choice, not a security review. Assess current advisories
 separately and record findings and compatibility tradeoffs rather than implying
 the license check performed that work.
 
-Rust stable, runner images, and third-party Action tags can change independently
-of the repository. Review new diagnostics, record timing evidence for provisional
-timeouts, and test both supported Node lines when changing their floors. Do not
-assume a checksum-pinned actionlint binary means every Action is SHA-pinned.
+Direct workflow Action references and the Rust, Python and Node versions are
+explicitly pinned. Review updates to these pins together and test both supported
+Node lines when changing their floors. Hosted Ubuntu 24.04 image revisions and
+transitive downloads can still change independently of the repository. Review
+new diagnostics and record timing evidence for provisional timeouts.
 
 ## Preserve Release Evidence
 

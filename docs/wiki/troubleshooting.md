@@ -80,7 +80,7 @@ The following section is for the person running terminal commands.
 | Edits do not appear | Stop and restart the dev command to recompile, then refresh. There is no hot reload. |
 | `cargo`, `rustfmt`, or `clippy` is missing | Install the Rust toolchain/components for the core path; they are not required merely to view an already running UI. |
 | Full check rejects a dirty tree | Inspect `git status --short`; commit intended changes on your branch and preserve unrelated work. |
-| Clippy fails only in CI | Compare toolchains. CI follows stable and may introduce new diagnostics; investigate the concrete diagnostic. |
+| Clippy fails only in CI | Compare toolchains. CI pins Rust 1.101.0; investigate the concrete diagnostic using that release. |
 | actionlint fixture tests skip locally | Install actionlint 1.7.12 for workflow verification. The Actions Scripts job installs its verified binary before running them. |
 
 A timeout means the check did not finish. Report it next to passing checks, not

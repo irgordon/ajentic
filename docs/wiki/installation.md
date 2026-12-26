@@ -63,9 +63,9 @@ python3 --version
 bash --version
 ```
 
-CI uses exact Node build pins and a floating stable Rust toolchain. See the
-[developer guide](developer-guide.md#toolchain-and-validation-limits) for what
-that does and does not guarantee.
+CI uses exact Node, Python and Rust versions (Rust 1.101.0 with rustfmt and
+Clippy). See the [developer guide](developer-guide.md#toolchain-and-validation-limits)
+for what those pins do and do not guarantee.
 
 ## Download the Source
 

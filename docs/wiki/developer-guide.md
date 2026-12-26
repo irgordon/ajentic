@@ -199,11 +199,17 @@ Keep upstream font/icon sources and license notices when updating these assets.
 
 ## Toolchain and Validation Limits
 
-CI builds with Node 22.23.5 and checks compatibility with 24.22.3. Explicit Python
-jobs use 3.12; local tooling requires at least 3.11. Rust follows stable, so new
-Clippy diagnostics may appear even when an older local compiler passed.
-Third-party Action references still use major/stable tags rather than all being
-SHA-pinned. Two-build reproducibility is scoped to its configured environment.
+CI builds with Node 22.23.5 and checks compatibility with 24.22.3. Workflows
+pin Python 3.12.16 and Rust 1.101.0 with rustfmt and Clippy, the Ubuntu 24.04
+runner family, and direct Action commit SHAs. Local Python tooling requires
+at least 3.11. Use the same Rust version when investigating CI diagnostics.
+Hosted image revisions and transitive downloads can still change. Two-build
+reproducibility is scoped to its configured environment.
+
+The source-size check enforces the 1,200-line default for tracked handwritten
+code and tests. Existing exceptions record reviewed line counts; reduce or
+remove those exceptions as files shrink. Review any new or increased exception
+rather than treating a passing size check as proof of readability.
 
 Artifact npm installation has a provisional 90-second deadline; build subprocesses
 have 600 seconds. Fetches use 15 seconds with one retry. Record actual cold-runner
