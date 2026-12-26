@@ -150,6 +150,8 @@ The browser UI may later be packaged as a desktop application, but packaging mus
 
 A desktop shell must remain a transport and display surface.
 
+Primary UI copy must use plain language and keep raw technical status available in diagnostics or detail views. Blocked, failed, unknown, malformed, missing, and rejected outcomes must remain visible. Changes must not introduce UI-owned release, promotion, production, signing, deployment, publishing, or credential-changing authority. External font loading and heavy UI dependencies require explicit scope.
+
 ## 9. Bash rule
 
 Bash scripts are operator glue.
@@ -217,6 +219,16 @@ deletion on `main` remain prohibited. Do not disable protection or bypass CI to
 avoid a review deadlock. Only explicit Owner instruction may change this policy.
 Passing CI permits the repository merge path; it grants no runtime or release
 authority.
+
+### Release and distribution boundaries
+
+Release execution requires explicit Owner authorization and scope for the specific operation in the active phase. Tags, GitHub Releases, public artifact or package publication, installers, update channels, deployments, signing, and notarization must not be introduced or executed outside that scope.
+
+Use the explicitly authorized release workflow and verify the intended tag, target commit, and required preconditions before publication. Do not force-push release tags or push all tags as a shortcut. Validation, reproducibility, checksums, SBOMs, provenance, attestations, package metadata, and license presence are evidence or identity information, not approval for release, distribution, or production readiness. Internal candidate artifacts must remain internal unless a separately authorized release path accepts them.
+
+Keep workflow permissions least-privilege: validation uses read-only permissions; `contents: write` is limited to explicitly authorized publication jobs; `id-token: write` and `attestations: write` are limited to explicitly authorized attestation jobs. Private signing keys require explicit Owner authorization. Preserve branch protection and do not bypass release or CI gates.
+
+The selected project license is MIT, as recorded in `LICENSE`. License changes or dual licensing require explicit Owner authorization. Third-party code and assets require a compatible license and recorded notices or review evidence.
 
 ## 11. Contract rule
 
@@ -493,6 +505,10 @@ It is not the system of record.
 It must remain short, stable, and non-authoritative.
 
 It must point to authoritative sources rather than restating them.
+
+The navigation contract must exist at the repository root. Limit it to 60 physical lines and 500 whitespace-delimited words, including frontmatter. Its nonblank body lines must consist of the `# AGENTS.md` title, the declaration `This file is non-authoritative. Follow the applicable sources below.`, the `## Sources` heading, and a single `Source | Purpose` Markdown table. Each row must contain one backtick-delimited repository-relative path and a short descriptive purpose of no more than 20 whitespace-delimited words. Paths must resolve to existing repository-local files or directories and must not be duplicated. Directories use a trailing slash. Phase-specific references and release version instructions belong in their scoped sources, not in this index.
+
+The navigation table must identify at least `docs/governance/GOVERNANCE.md`, `docs/governance/phase-execution-contract.md`, `docs/architecture/ARCHITECTURE.md`, `docs/roadmap/phase-map.md`, `checklists/current-phase.md`, `CHANGELOG.md`, `schemas/`, and `.github/instructions/`. Documentation validation checks the bounded form and required destinations; human review remains responsible for semantic correctness.
 
 AGENTS.md must not contain:
 
