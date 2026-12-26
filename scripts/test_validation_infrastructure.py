@@ -69,6 +69,51 @@ class StructureValidationTests(unittest.TestCase):
             result = validate_structure(root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_untracked_generated_artifacts_remain_ignored(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_repository(root)
+            target = root / "core/target/debug/output.bin"
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"generated")
+            result = validate_structure(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_tracked_generated_artifacts_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_repository(root)
+            for name in ("core/target/debug/output.bin", "ui/node_modules/pkg/index.js", "docs/.DS_Store"):
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"generated")
+                subprocess.run(["git", "add", "-f", "--", name], cwd=root, check=True)
+            result = validate_structure(root)
+            self.assertNotEqual(result.returncode, 0)
+            for name in ("core/target/debug/output.bin", "ui/node_modules/pkg/index.js", "docs/.DS_Store"):
+                self.assertIn(f"{name}: generated or local-only", result.stdout)
+
+    def test_missing_git_index_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_repository(root)
+            shutil.rmtree(root / ".git")
+            result = validate_structure(root)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Unable to inspect tracked generated paths", result.stdout)
+
+    def test_parent_git_index_cannot_stand_in_for_repository_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            subprocess.run(["git", "init", "--quiet"], cwd=parent, check=True)
+            root = parent / "nested"
+            root.mkdir()
+            seed_repository(root)
+            shutil.rmtree(root / ".git")
+            result = validate_structure(root)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("expected repository root", result.stdout)
+
     def test_unexpected_repository_files_still_fail(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -296,6 +341,7 @@ class CiPrerequisiteTests(unittest.TestCase):
 
 
 def seed_repository(root):
+    subprocess.run(["git", "init", "--quiet"], cwd=root, check=True)
     files = {
         "README.md": "orientation", "AGENTS.md": "navigation", "CHANGELOG.md": "historical",
         "docs/governance/GOVERNANCE.md": "normative",
