@@ -153,7 +153,7 @@ changes, supported runtimes, and actual clean-runner behavior. Keep `private:
 true` on the UI package; an MIT license does not authorize registry publication.
 
 The license gate reviews seven locked development packages against shipped
-license files. `fast-uri@3.0.1` declares MIT in metadata but ships a BSD-3-Clause
+license files. `fast-uri@3.1.9` now declares BSD-3-Clause and ships a matching
 notice; TypeScript uses Apache-2.0. Preserve the notices and update the reviewed
 inventory deliberately when the locked selection changes. Do not regenerate
 license hashes merely to silence an unexplained failure.
