@@ -106,6 +106,31 @@ AGENTS_MONOLITH_PATTERNS = [
 ]
 
 
+AGENTS_MAX_LINES = 60
+AGENTS_MAX_WORDS = 500
+AGENTS_MAX_PURPOSE_WORDS = 20
+AGENTS_NAVIGATION_HEADER = [
+    "# AGENTS.md",
+    "This file is non-authoritative. Follow the applicable sources below.",
+    "## Sources",
+    "| Source | Purpose |",
+    "| --- | --- |",
+]
+AGENTS_REQUIRED_SOURCES = {
+    "docs/governance/GOVERNANCE.md",
+    "docs/governance/phase-execution-contract.md",
+    "docs/architecture/ARCHITECTURE.md",
+    "docs/roadmap/phase-map.md",
+    "checklists/current-phase.md",
+    "CHANGELOG.md",
+    "schemas/",
+    ".github/instructions/",
+}
+AGENTS_SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| ([^|]+) \|$")
+AGENTS_LOCAL_PATH = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/?")
+AGENTS_SCOPED_REFERENCE = re.compile(r"\bphase[\s_-]+\d+|\bv\d+\.\d+(?:\.\d+)?\b", re.IGNORECASE)
+
+
 def fail(message: str) -> None:
     failures.append(message)
 
@@ -175,6 +200,56 @@ def check_patterns(path: Path, patterns: list[str], message: str) -> None:
             fail(f"{path}: {message}; matched pattern {pattern!r}")
 
 
+def check_agents_navigation(path: Path) -> None:
+    text = read_text(path)
+    if len(text.splitlines()) > AGENTS_MAX_LINES:
+        fail(f"{path}: navigation contract exceeds {AGENTS_MAX_LINES} physical lines")
+    if len(text.split()) > AGENTS_MAX_WORDS:
+        fail(f"{path}: navigation contract exceeds {AGENTS_MAX_WORDS} words")
+
+    lines = [line for line in body_text(path).splitlines() if line.strip()]
+    prefix_length = len(AGENTS_NAVIGATION_HEADER)
+    if lines[:prefix_length] != AGENTS_NAVIGATION_HEADER:
+        fail(f"{path}: expected navigation title, declaration, Sources heading, and table header")
+        return
+
+    sources: set[str] = set()
+    for line in lines[prefix_length:]:
+        row = AGENTS_SOURCE_ROW.fullmatch(line)
+        if row is None:
+            fail(f"{path}: only source table rows are allowed; found {line!r}")
+            continue
+
+        source, purpose = row.groups()
+        if source in sources:
+            fail(f"{path}: duplicate navigation source {source!r}")
+        sources.add(source)
+        check_agents_source(path, source, purpose)
+
+    for missing in sorted(AGENTS_REQUIRED_SOURCES - sources):
+        fail(f"{path}: missing required navigation source {missing!r}")
+
+
+def check_agents_source(path: Path, source: str, purpose: str) -> None:
+    parts = source.rstrip("/").split("/")
+    if not AGENTS_LOCAL_PATH.fullmatch(source) or any(part in {".", "..", ".git"} for part in parts):
+        fail(f"{path}: navigation source must be a repository-relative path: {source!r}")
+        return
+
+    target = Path(source)
+    if not target.resolve().is_relative_to(Path.cwd().resolve()):
+        fail(f"{path}: navigation source escapes repository: {source!r}")
+    elif source.endswith("/") and not target.is_dir():
+        fail(f"{path}: navigation source directory does not exist: {source!r}")
+    elif not source.endswith("/") and not target.is_file():
+        fail(f"{path}: navigation source file does not exist: {source!r}")
+
+    if not purpose.strip() or len(purpose.split()) > AGENTS_MAX_PURPOSE_WORDS:
+        fail(f"{path}: navigation purpose must be 1 to {AGENTS_MAX_PURPOSE_WORDS} words: {source!r}")
+    if AGENTS_SCOPED_REFERENCE.search(source) or AGENTS_SCOPED_REFERENCE.search(purpose):
+        fail(f"{path}: phase-specific or release-version navigation content is not allowed: {source!r}")
+
+
 def expected_for_operations_doc(path_text: str) -> dict[str, str]:
     name = Path(path_text).name.lower()
 
@@ -225,6 +300,8 @@ if Path("GOVERNANCE.md").exists():
     fail("GOVERNANCE.md must live at docs/governance/GOVERNANCE.md, not repository root")
 if Path("ARCHITECTURE.md").exists():
     fail("ARCHITECTURE.md must live at docs/architecture/ARCHITECTURE.md, not repository root")
+if not Path("AGENTS.md").is_file():
+    fail("Missing navigation contract: AGENTS.md")
 if Path("PHASE_MAP.md").exists():
     fail("PHASE_MAP.md must live under docs/roadmap/, not repository root")
 
@@ -288,6 +365,7 @@ for path in markdown_files:
         if fm.get("authority_level") == "authoritative":
             fail(f"{path}: AGENTS.md must not be authoritative")
         check_patterns(path, AGENTS_MONOLITH_PATTERNS, "AGENTS.md must remain a navigation contract")
+        check_agents_navigation(path)
 
     if path_text.startswith("docs/examples/") and fm.get("authority_level") == "authoritative":
         fail(f"{path}: examples must not be authoritative")

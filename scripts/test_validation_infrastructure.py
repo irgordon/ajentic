@@ -12,6 +12,7 @@ import reproducible_artifacts as artifacts
 import check_ci_prerequisites as prerequisites
 
 STRUCTURE_SCRIPT = Path(__file__).with_name("validate_structure.py").resolve()
+DOCS_SCRIPT = Path(__file__).with_name("validate_docs.py").resolve()
 ACTIONLINT = shutil.which("actionlint")
 WORKFLOW_FIXTURE = """name: condition regression
 on: workflow_dispatch
@@ -78,6 +79,119 @@ class StructureValidationTests(unittest.TestCase):
             self.assertIn("unexpected.txt", result.stdout)
 
 
+class NavigationValidationTests(unittest.TestCase):
+    def test_compact_navigation_index_passes(self):
+        result = self.validate_navigation(valid_navigation())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_missing_navigation_contract_fails(self):
+        result = self.validate_navigation(None)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing navigation contract: AGENTS.md", result.stdout)
+
+    def test_line_budget_rejects_excessive_blank_lines(self):
+        self.assert_navigation_rejected(valid_navigation() + "\n" * 70, "exceeds 60 physical lines")
+
+    def test_word_budget_rejects_large_payload(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `README.md` | " + "word " * 501 + "|\n",
+            "exceeds 500 words",
+        )
+
+    def test_extra_instruction_section_is_rejected(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "\n## Release reminders\n\n- Execute release.\n",
+            "only source table rows are allowed",
+        )
+
+    def test_navigation_declaration_cannot_be_replaced(self):
+        content = valid_navigation().replace(
+            "This file is non-authoritative. Follow the applicable sources below.",
+            "This file defines policy.",
+        )
+        self.assert_navigation_rejected(content, "expected navigation title")
+
+    def test_required_anchor_cannot_be_omitted(self):
+        content = valid_navigation().replace("| `schemas/` | Contract truth. |\n", "")
+        self.assert_navigation_rejected(content, "missing required navigation source 'schemas/'")
+
+    def test_duplicate_source_is_rejected(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `schemas/` | Repeated source. |\n",
+            "duplicate navigation source",
+        )
+
+    def test_nonexistent_source_is_rejected(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `docs/missing.md` | Missing document. |\n",
+            "navigation source file does not exist",
+        )
+
+    def test_absolute_and_traversal_paths_are_rejected(self):
+        for source in ("/etc/passwd", "docs/../README.md", ".git/config", "https://example.com"):
+            with self.subTest(source=source):
+                self.assert_navigation_rejected(
+                    valid_navigation() + f"| `{source}` | Invalid source. |\n",
+                    "navigation source must be a repository-relative path",
+                )
+
+    def test_directory_requires_trailing_slash(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `schemas` | Contract truth. |\n",
+            "navigation source file does not exist",
+        )
+
+    def test_phase_and_release_specific_purposes_are_rejected(self):
+        for purpose in ("Phase 193 instructions.", "v1.0.0 release instructions."):
+            with self.subTest(purpose=purpose):
+                content = valid_navigation() + f"| `README.md` | {purpose} |\n"
+                self.assert_navigation_rejected(content, "phase-specific or release-version")
+
+    def test_overlong_source_purpose_is_rejected(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `README.md` | " + "word " * 21 + "|\n",
+            "navigation purpose must be 1 to 20 words",
+        )
+
+    def test_phase_specific_source_path_is_rejected(self):
+        self.assert_navigation_rejected(
+            valid_navigation() + "| `docs/phase-193.md` | Phase evidence. |\n",
+            "phase-specific or release-version",
+            extra_path="docs/phase-193.md",
+        )
+
+    def test_source_cannot_escape_through_symlink(self):
+        with tempfile.TemporaryDirectory() as outside:
+            target = Path(outside) / "outside.md"
+            target.write_text("outside repository", encoding="utf-8")
+            result = self.validate_navigation(
+                valid_navigation() + "| `outside.md` | Outside file. |\n",
+                symlink_target=target,
+            )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("navigation source escapes repository", result.stdout)
+
+    def assert_navigation_rejected(self, content, diagnostic, **kwargs):
+        result = self.validate_navigation(content, **kwargs)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(diagnostic, result.stdout)
+
+    def validate_navigation(self, content, extra_path=None, symlink_target=None):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_navigation_repository(root)
+            if content is not None:
+                (root / "AGENTS.md").write_text(content, encoding="utf-8")
+            if extra_path:
+                (root / extra_path).write_text("source", encoding="utf-8")
+            if symlink_target:
+                (root / "outside.md").symlink_to(symlink_target)
+            return subprocess.run(
+                [sys.executable, str(DOCS_SCRIPT)], cwd=root,
+                capture_output=True, text=True, timeout=15,
+            )
+
+
 class ArtifactProcessTests(unittest.TestCase):
     def test_build_environment_bounds_dependency_fetches(self):
         env = artifacts.deterministic_environment(Path("/tmp/fixture"), "1")
@@ -126,6 +240,53 @@ def seed_repository(root):
         target = root / filename
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(frontmatter(dimension), encoding="utf-8")
+
+
+def seed_navigation_repository(root):
+    sources = {
+        "README.md": ("orientation", "non_authoritative", "readme_update"),
+        "docs/governance/GOVERNANCE.md": ("normative", "authoritative", "governance_pr"),
+        "docs/governance/phase-execution-contract.md": ("normative", "authoritative", "governance_pr"),
+        "docs/architecture/ARCHITECTURE.md": ("structural", "authoritative", "architecture_pr"),
+        "docs/roadmap/phase-map.md": ("planned", "advisory", "roadmap_update"),
+        "checklists/current-phase.md": ("procedural", "authoritative", "checklist_revision"),
+        "CHANGELOG.md": ("historical", "authoritative", "changelog_entry"),
+    }
+    for filename, (dimension, authority, mutation) in sources.items():
+        target = root / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            f"---\ntruth_dimension: {dimension}\nauthority_level: {authority}\nmutation_path: {mutation}\n---\n",
+            encoding="utf-8",
+        )
+    (root / "schemas").mkdir()
+    (root / ".github/instructions").mkdir(parents=True)
+
+
+def valid_navigation():
+    return """---
+truth_dimension: navigation
+authority_level: non_authoritative
+mutation_path: agents_update
+---
+
+# AGENTS.md
+
+This file is non-authoritative. Follow the applicable sources below.
+
+## Sources
+
+| Source | Purpose |
+| --- | --- |
+| `docs/governance/GOVERNANCE.md` | Normative truth. |
+| `docs/governance/phase-execution-contract.md` | Execution contract. |
+| `docs/architecture/ARCHITECTURE.md` | Structural truth. |
+| `docs/roadmap/phase-map.md` | Planned truth. |
+| `checklists/current-phase.md` | Active tasks. |
+| `CHANGELOG.md` | Historical truth. |
+| `schemas/` | Contract truth. |
+| `.github/instructions/` | Agent guidance. |
+"""
 
 
 def frontmatter(dimension):
