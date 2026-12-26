@@ -113,25 +113,35 @@ the workflows. The license-inventory gate below is not its replacement and does
 not assert that dependencies are vulnerability-free. A vulnerability-audit gate
 remains a separate follow-up decision.
 
-Node.js 22.23.5 and Python 3.12 are selected in the relevant Actions jobs. Rust remains
-on the existing stable toolchain. The two-build comparison establishes repeatability
-within that environment, not across changing compiler versions or operating systems.
+The P3 maintainability and reproducibility follow-up replaces floating workflow
+inputs with explicit pins. The successful post-P2 main run at `e7f83e4` established
+Rust 1.101.0, CPython 3.12.16 and the checkout, setup-node, setup-python and
+rust-toolchain commit SHAs. Artifact upload, download and attestation pins resolve
+the existing v4 tags to their upstream commit SHAs; these release-only steps are
+not executed by PR validation. No release approval or execution is implied.
 
 | Input | Pinning level and remaining variability |
 | --- | --- |
 | npm dependencies | Exact resolved versions and integrity hashes in `ui/package-lock.json`. |
 | Node.js | Exact 22.23.5 primary/build pin and exact 24.22.3 compatibility pin; updates require an explicit change. |
-| Python | Minor version 3.12 where setup-python is used; patch can change. Other jobs use runner Python. |
-| Rust | Moving `stable` channel; no exact compiler release pin. |
-| Runner | Moving `ubuntu-latest` image. |
-| Third-party Actions | Existing `uses:` major-version or `stable` tags; not commit-SHA pinned. |
+| Python | Exact CPython 3.12.16 before repository Python invocations in workflows. |
+| Rust | Exact 1.101.0 release with rustfmt and Clippy components in workflow setup. |
+| Runner | `ubuntu-24.04` hosted image family, not an immutable image digest; selected because the existing actionlint 1.7.12 recognizes this label, unlike 26.04. |
+| Third-party Actions | Full commit SHA for every directly referenced Action in the six workflows; transitive inputs are not guaranteed immutable. |
 | actionlint binary | Exact 1.7.12 archive and committed SHA-256. |
 
-Toolchain/image updates can change artifacts or expose new nondeterminism. The
-comparison does not promise identical output across workflow runs with different
-toolchains. The binary checksum protects that download's content; it does not
-make mutable `uses:` references or the entire supply chain immutable. Pinning
-third-party Actions to reviewed commit SHAs is recorded follow-up work.
+The prior Ubuntu latest run resolved to 26.04. Changing the hosted family to
+24.04 requires independent CI validation. Pin changes require review as a
+coordinated toolchain change. The pin regression tests check action references,
+consistent SHAs, the runner family, exact Rust/Python declarations and Python
+setup ordering; actionlint independently validates workflow syntax.
+
+Toolchain/image updates can change artifacts or expose new nondeterminism.
+The two-build comparison establishes repeatability within the configured
+environment, not across compiler versions, image revisions, operating systems
+or different workflow runs. A hosted runner image still updates, and pinned
+Actions may use mutable transitive inputs or download tools. These controls
+reduce drift; they do not establish a fully immutable or offline supply chain.
 
 The Actions Rust 1.99 Clippy run identified `chunks_exact_to_as_chunks` diagnostics
 in the SHA-256 infrastructure helpers, while local Rust 1.96 did not report them.
@@ -159,8 +169,9 @@ Node 24 compatibility job uses 24.22.3 for UI and contract checks. The existing
 required Full deterministic check depends on that job and uses `always()` plus
 an explicit prerequisite-status check. Failed, skipped, cancelled, missing, and
 unknown results fail the aggregate instead of allowing it to be skipped. Fixtures
-exercise those status decisions. Python, Rust, runner images, and Action references
-retain the variability recorded above.
+exercise those status decisions. The P3 follow-up pins Python, Rust, the
+runner family and direct Action references as recorded above; the existing
+aggregate gate and release permissions remain unchanged.
 
 ### Keep repository checks usable without broad exclusions
 
