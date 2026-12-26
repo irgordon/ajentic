@@ -14,18 +14,20 @@ If the page does not open, the person setting it up should use [Installation](in
 
 ## What AJENTIC Is For
 
-A convincing AI answer is not the same as a checked answer. AJENTIC brings the
-proposed work, recorded checks, and review history into view so you can ask:
+Imagine reviewing a report written with AI. Even when the report reads well,
+it may miss an important fact or fail to meet the original instructions.
+AJENTIC is designed to help you review the work by bringing the draft, the
+recorded checks, and your review choice together. Ask:
 
 - What was produced?
 - What was actually checked?
 - What is missing or uncertain?
 - What decision did I record?
 
-An AI-written summary might read well but leave out an important point. A review
-process helps you look for support rather than relying on tone or confidence.
-Today's local example lets you practice that process; it is not a document-upload
-service or a live AI chat app.
+Today's local example lets you practice that process with a built-in sample.
+It does not accept your own documents or connect to a live AI chat service.
+You can review the sample without coding or signing in, and your notes and
+choices stay in the current page until you reset or refresh it.
 
 ## What You Need Today
 
