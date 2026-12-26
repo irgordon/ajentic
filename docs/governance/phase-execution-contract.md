@@ -82,11 +82,31 @@ UI behavior must remain in UI surfaces and must not create authority.
 Scripts must remain wrappers around Rust CLI behavior.
 
 ## 4. Completion rule
-A checklist item is complete only when:
+A checklist item may be marked successfully complete only when:
 
-* the intended surface was changed
+* the intended task and acceptance criteria are satisfied
+* the intended surface was changed where required
 * no unrelated surface was changed
-* required validation passed or the failure is recorded
+* all required validation passed and the evidence is recorded
 * the result does not contradict GOVERNANCE.md
 * the result does not contradict ARCHITECTURE.md
 * the result does not introduce a new truth-dimension location
+
+Required checks that fail, are skipped, cannot run, or have missing or unverifiable evidence must not be counted as passing. Record the result, its reason, and any material partial changes or unresolved effects.
+
+## 5. Task disposition
+
+| Disposition | Meaning |
+| --- | --- |
+| `PASS` | All acceptance criteria and required validation are supported by recorded evidence. |
+| `FAIL` | A known acceptance criterion or required validation check failed. |
+| `BLOCKED` | A missing prerequisite prevents the task or required validation from proceeding. |
+| `UNKNOWN` | Available evidence is insufficient to establish acceptance. |
+
+Only `PASS` permits marking the checklist item successfully complete. A failed, blocked, or unknown attempt may be stopped and recorded, but it remains unaccepted until the issue is resolved and acceptance is established through required validation.
+
+If the Owner explicitly changes the scope through the applicable mutation path, record the revised acceptance criteria and evaluate the revised task independently. Preserve the disposition and evidence of the original attempt.
+
+Record task disposition and supporting evidence in the active checklist. Record only accepted work in the changelog. An administrative decision to stop an attempt does not turn its result into a passing result.
+
+These dispositions apply to repository phase execution. Runtime task outcomes remain governed by `GOVERNANCE.md` and Rust-owned authority paths.
