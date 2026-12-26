@@ -8,7 +8,8 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [First review](getting-started.md#your-first-review) | [Glossary](glossary.md)
 
-This guide is for people reviewing work, not changing code. Its short labels
+**Audience:** operators and reviewers. This guide is for people reviewing
+work, not changing code. Its short labels
 match the interface. No programming is needed for the basic review once
 someone has started the local application.
 
@@ -69,8 +70,18 @@ do not apply changes, save files, or repair a blocked output request.
 | Pending | No review choice has been recorded. | Review the draft before deciding. |
 | Recorded | A local choice is in the session record. | Confirm it matches your choice. |
 
-Show Details and Check Details preserve raw values such as `intent_recorded`.
-The workspace does not turn that value into a claim of task completion.
+Show Details and Check Details preserve the raw values. Compare these
+expected values during the basic example:
+
+| Field in Check Details | Before Run Sample | After Run Sample | After One Decision |
+| --- | --- | --- | --- |
+| Run Status | `idle` | `stub_completed` | `intent_recorded` |
+| Policy / Validation | `not_started` | `pass_for_local_stub_review` | `pass_for_local_stub_review` |
+| Output Trust | `not_started` | `false` | `false` |
+
+Use **Activity / Decision History** to confirm the recorded choice and decision
+identifier. **Last Request** gives the transport result and its reason. An
+accepted review intent does not establish task completion.
 Checks labelled **Completed locally** or **Available** describe a particular
 local item, not production readiness or factual truth.
 
@@ -116,7 +127,7 @@ failure drills. A panel is not proof that an installer, backup, or external acti
 
 ## Notes, Refreshing, and Privacy
 
-Review Notes accepts temporary text. **Attachments Not Connected** is disabled:
+Review Notes accepts up to 2,000 characters of temporary text. **Attachments Not Connected** is disabled:
 it does not upload images, import documents, or read files. Notes survive view
 changes but not a refresh or Reset Example. They are not written to disk,
 submitted as authority, or included in the recorded review intent.

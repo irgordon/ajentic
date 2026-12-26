@@ -1,0 +1,66 @@
+{
+  "core/src/api/durable_persistence_authority_decision.rs": {
+    "lines": 1268,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/local_operator_shell.rs": {
+    "lines": 5962,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/local_operator_shell_restore.rs": {
+    "lines": 1342,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/local_operator_shell_tests.rs": {
+    "lines": 5912,
+    "reason": "Existing oversized test suite; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/local_workflow.rs": {
+    "lines": 2293,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/observability.rs": {
+    "lines": 2599,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/persistence.rs": {
+    "lines": 2599,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/release_artifact_dry_package.rs": {
+    "lines": 1606,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/release_candidate_preparation.rs": {
+    "lines": 1557,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/api/release_dry_package_checksum_provenance.rs": {
+    "lines": 1824,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/execution/mod.rs": {
+    "lines": 3571,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "core/src/outcome/mod.rs": {
+    "lines": 1243,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "tests/adversarial_corpus.rs": {
+    "lines": 2088,
+    "reason": "Existing oversized test suite; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "tests/integration_smoke.rs": {
+    "lines": 2649,
+    "reason": "Existing oversized test suite; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "ui/src/api/localOperatorShell.ts": {
+    "lines": 10508,
+    "reason": "Existing oversized implementation module; split incrementally by responsibility without removing behavior or coverage."
+  },
+  "ui/src/api/submissionBoundary.behavior.test.ts": {
+    "lines": 7735,
+    "reason": "Existing oversized test suite; split incrementally by responsibility without removing behavior or coverage."
+  }
+}

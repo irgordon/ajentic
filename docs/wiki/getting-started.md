@@ -8,6 +8,10 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [User guide](user-guide.md) | [Get help](troubleshooting.md)
 
+**Audience:** operators, reviewers, researchers, and anyone evaluating the
+local example. No coding or provider credentials are needed once it is running.
+If the page does not open, the person setting it up should use [Installation](installation.md).
+
 ## What AJENTIC Is For
 
 A convincing AI answer is not the same as a checked answer. AJENTIC brings the
@@ -65,9 +69,11 @@ satisfies local shell display checks only**. In everyday language: the example
 passed checks for this local display exercise. That does not prove its facts
 are correct or a real task is finished.
 
-For the sample, **Output Trust** remains `false`: displaying or reviewing it
-does not make it trusted. **View / Checks**, or the amber counts beside Tool
-Result, opens other evidence, including blocked, missing, rejected, or unknown items.
+For the sample, **Run Status** is `stub_completed`; **Policy** and
+**Validation** both show `pass_for_local_stub_review`. **Output Trust** is
+`false`. These exact words describe the local display check, not independently
+verified output. **View / Checks**, or the evidence counts beside Tool Result,
+opens other evidence, including blocked, missing, rejected, or unknown items.
 
 ### 4. Record a choice
 
@@ -79,8 +85,10 @@ The footer confirms **Approval recorded for this local sample.** or **Rejection
 recorded for this local sample.** Both decision buttons then become disabled.
 
 Select **Activity**, then expand **Decision History**. **Decision Count** becomes
-`1`; the record shows `approve` or `reject` and its identifier. This is a review
-record, not proof that external work was completed.
+`1`; the record shows `approve` or `reject` and its identifier. Return to Result /
+Check Details: **Run Status** is now `intent_recorded` and **Output Trust**
+remains `false`. This is a review record, not proof that external work was
+completed.
 
 ### 5. Practice the other choice
 

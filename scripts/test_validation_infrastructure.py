@@ -79,6 +79,71 @@ class StructureValidationTests(unittest.TestCase):
             self.assertIn("unexpected.txt", result.stdout)
 
 
+class ChangelogValidationTests(unittest.TestCase):
+    def test_numbered_entries_pass_in_descending_order(self):
+        result = self.validate_changelog(
+            "## v1.2.0 - 2026-12-26 - Feature\n\n## v1.1.9 - 2026-12-25\n\n"
+            "## v0.193.0 - 2026-06-10\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_versionless_heading_is_rejected(self):
+        self.assert_rejected("## Maintenance\n", "expected three-part version and date")
+
+    def test_placeholder_is_rejected_in_any_case(self):
+        for value in ("Unreleased", "unRELEASED"):
+            with self.subTest(value=value):
+                self.assert_rejected(f"## {value}\n", "unnumbered changelog placeholder")
+
+    def test_placeholder_is_rejected_in_archive(self):
+        result = self.validate_changelog("## v1.2.0 - 2026-12-26\n", archive="## Unreleased\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unnumbered changelog placeholder", result.stdout)
+
+    def test_legacy_archived_phase_is_preserved(self):
+        result = self.validate_changelog("## v1.2.0 - 2026-12-26\n", archive="## v0.0.56.5 - 2026-05-04\n")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_four_part_or_leading_zero_version_is_rejected(self):
+        for version in ("v0.0.197.2", "v1.02.0"):
+            with self.subTest(version=version):
+                self.assert_rejected(f"## {version} - 2026-12-26\n", "expected three-part version and date")
+
+    def test_invalid_date_is_rejected(self):
+        self.assert_rejected("## v1.2.0 - 2026-02-30\n", "invalid changelog date")
+
+    def test_duplicate_or_ascending_versions_are_rejected(self):
+        for lower in ("v1.2.0", "v1.2.1"):
+            with self.subTest(lower=lower):
+                self.assert_rejected(
+                    f"## v1.2.0 - 2026-12-26\n\n## {lower} - 2026-12-25\n",
+                    "unique and strictly descending",
+                )
+
+    def test_empty_history_is_rejected(self):
+        self.assert_rejected("# Changelog\n", "at least one numbered changelog entry")
+
+    def assert_rejected(self, content, diagnostic):
+        result = self.validate_changelog(content)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(diagnostic, result.stdout)
+
+    def validate_changelog(self, content, archive=None):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_navigation_repository(root)
+            (root / "AGENTS.md").write_text(valid_navigation(), encoding="utf-8")
+            (root / "CHANGELOG.md").write_text(changelog_frontmatter() + "\n" + content, encoding="utf-8")
+            if archive is not None:
+                target = root / "docs/changelog/archive.md"
+                target.parent.mkdir()
+                target.write_text(changelog_frontmatter() + "\n" + archive, encoding="utf-8")
+            return subprocess.run(
+                [sys.executable, str(DOCS_SCRIPT)], cwd=root,
+                capture_output=True, text=True, timeout=15,
+            )
+
+
 class NavigationValidationTests(unittest.TestCase):
     def test_compact_navigation_index_passes(self):
         result = self.validate_navigation(valid_navigation())
@@ -261,6 +326,13 @@ def seed_navigation_repository(root):
         )
     (root / "schemas").mkdir()
     (root / ".github/instructions").mkdir(parents=True)
+    (root / "CHANGELOG.md").write_text(
+        changelog_frontmatter() + "\n## v1.0.0 - 2026-06-10\n", encoding="utf-8",
+    )
+
+
+def changelog_frontmatter():
+    return "---\ntruth_dimension: historical\nauthority_level: authoritative\nmutation_path: changelog_entry\n---\n"
 
 
 def valid_navigation():

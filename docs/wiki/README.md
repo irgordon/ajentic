@@ -16,22 +16,18 @@ It is not a general-purpose AI chat app or a live connection to an AI service.
 
 ## Choose Your Guide
 
-| You Want To | Start Here | Then Read |
+| Audience | Start Here | What You Will Be Able to Do |
 | --- | --- | --- |
-| Understand AJENTIC without a software background | [Getting started](getting-started.md) | [User guide](user-guide.md) |
-| Get the local example running | [Installation](installation.md) | [Your first review](getting-started.md#your-first-review) |
-| Change code or contribute documentation | [Developer guide](developer-guide.md) | [Installation](installation.md), [troubleshooting](troubleshooting.md) |
-| Look after the repository and its releases | [Maintainer guide](maintainer-guide.md) | [Capabilities and limits](capabilities-and-limits.md) |
-| Decode an unfamiliar label | [Plain-language glossary](glossary.md) | [Reading statuses](user-guide.md#read-statuses-without-guessing) |
+| Operator / reviewer (no coding required) | [Getting started](getting-started.md), then [User guide](user-guide.md) | Compare the sample file, inspect draft checks, record one review decision, find the record, and reset the example. |
+| Local installer / technical support | [Installation](installation.md), then [Troubleshooting](troubleshooting.md) | Download the source, select supported runtimes, start the loopback-only browser server, and help an operator recover from errors. |
+| Developer / contributor | [Developer guide](developer-guide.md) | Locate exact field names and control handlers, develop a scoped change, and verify it without expanding runtime authority. |
+| Repository maintainer / release steward | [Maintainer guide](maintainer-guide.md) | Review a PR, interpret CI evidence, maintain version history, and verify the existing release without republishing it. |
+| Anyone reading unfamiliar terms | [Plain-language glossary](glossary.md) | Understand technical terms and [status values](user-guide.md#read-statuses-without-guessing). |
 
-## What Will You Learn?
-
-- **Users:** what AJENTIC helps you notice, how to review the sample, what the
-  buttons mean, and when to stop and ask for help.
-- **Developers:** how the repository fits together, where to make changes, how
-  to test them, and how to contribute without changing who makes decisions.
-- **Maintainers:** how to merge through CI without a second reviewer, handle
-  failed checks, review dependency changes, and preserve release evidence.
+An operator reviews the example; a person who installs it starts and stops the
+local server. Neither role needs a provider key. Developer Details is optional
+test evidence, not a configuration wizard for a real AI service. A maintainer
+handles repository changes, not the operator's review decisions.
 
 ## All Guides
 
@@ -44,9 +40,13 @@ It is not a general-purpose AI chat app or a live connection to an AI service.
 - [Glossary: technical words in everyday language](glossary.md)
 - [Capabilities and limits: what exists today](capabilities-and-limits.md)
 
-These guides describe the current `main` branch. The published v1.0.0 snapshot
-has its own source and release evidence; it may not include later maintenance
-changes. The [project README](../../README.md) remains the short product overview.
+These guides describe the source checkout containing them. The numbered
+[change history](../../CHANGELOG.md) records later repository changes; the
+published [v1.0.0 release](https://github.com/irgordon/ajentic/releases/tag/v1.0.0)
+is a separate snapshot. The private npm package and Rust crate still report
+0.1.0. Do not infer a new download, installable package, or supported capability
+from a changelog number. The [project README](../../README.md) remains the
+short product overview.
 
 This wiki explains the project. It does not replace its
 [governance rules](../governance/GOVERNANCE.md), change the software's permissions,

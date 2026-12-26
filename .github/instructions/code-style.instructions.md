@@ -38,7 +38,7 @@ Split oversized files into cohesive modules or test suites by responsibility. Sp
 
 New handwritten files should stay within the limit. Existing oversized files should not grow without a documented, scope-specific justification in the review. Generated files and cohesive fixtures may require a justified exception. Do not hand-edit generated files to satisfy the limit.
 
-Review changed files for line count, nesting, and responsibility boundaries. Any deterministic size regression check should reject new oversized handwritten files and unjustified growth of existing oversized files, using an explicit reviewed exception mechanism. Until such a check is implemented, report the manual review findings without claiming automated enforcement.
+Review changed files for line count, nesting, and responsibility boundaries. The existing repository validation and full check invoke `scripts/validate_source_size.py` for tracked Rust, TypeScript, Python, JavaScript module, and shell source and test files. The explicit reviewed exceptions in `scripts/source_size_exceptions.json` record exact physical line counts and reasons. Lower an exception when a file shrinks and remove it at or below 1,200 lines. New or increased exceptions require scope-specific Owner review; never increase a limit merely to pass CI. Untracked generated output is outside this check. Nesting, cohesion, and exception justification remain review judgments.
 
 ## Comments
 

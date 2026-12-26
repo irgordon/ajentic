@@ -8,6 +8,7 @@ mutation_path: readme_update
 
 [Documentation home](README.md) | [Developer checks](developer-guide.md) | [Capabilities and limits](capabilities-and-limits.md)
 
+**Audience:** repository Owner, maintainers, and release stewards.
 This guide is for the person maintaining `irgordon/ajentic`: reviewing changes,
 keeping validation useful, updating dependencies deliberately, and preserving
 release evidence. It explains existing policy; the normative rules remain in
@@ -82,19 +83,23 @@ Inspect each check result, not just a green-looking overall label.
 For CLI-assisted review:
 
 ```sh
-gh pr view NUMBER --repo irgordon/ajentic
-gh pr diff NUMBER --repo irgordon/ajentic
-gh pr checks NUMBER --repo irgordon/ajentic
+PR_NUMBER=309  # Example only: set the actual PR number.
+gh pr view "$PR_NUMBER" --repo irgordon/ajentic
+gh pr diff "$PR_NUMBER" --repo irgordon/ajentic
+gh pr checks "$PR_NUMBER" --repo irgordon/ajentic
 ```
 
-Replace `NUMBER` with the actual PR number. Once all gates pass, one normal
-linear-history-compatible choice is:
+`PR_NUMBER` is a shell variable, not a built-in AJENTIC setting. Once all gates
+pass and the Owner authorizes the merge, one linear-history-compatible choice is:
 
 ```sh
-gh pr merge NUMBER --repo irgordon/ajentic --squash --match-head-commit FULL_HEAD_SHA
+PR_HEAD_SHA=$(gh pr view "$PR_NUMBER" --repo irgordon/ajentic --json headRefOid --jq .headRefOid)
+printf '%s\n' "$PR_HEAD_SHA"
+# Only after checking this exact SHA against the reviewed commit and successful CI:
+gh pr merge "$PR_NUMBER" --repo irgordon/ajentic --squash --match-head-commit "$PR_HEAD_SHA"
 ```
 
-Replace `FULL_HEAD_SHA` with that PR's verified current head. Do not add `--admin`
+Do not add `--admin`
 to work around a failing check, and do not force-push a protected branch.
 
 After a confirmed merge, with unrelated local edits preserved:
@@ -133,8 +138,8 @@ concrete failing step. Reproduce that command locally where possible. Fix the
 defect on the PR branch and rerun CI; do not silently weaken a lint or schema
 rule to make the status green.
 
-Use `gh run view RUN_ID --repo irgordon/ajentic --log-failed` for a failed run's
-logs. A timeout is incomplete validation, not evidence that the product is
+Set `RUN_ID` to the numeric ID of the failed Actions run; use
+`gh run view "$RUN_ID" --repo irgordon/ajentic --log-failed` for its logs. A timeout is incomplete validation, not evidence that the product is
 incorrect or correct. Distinguish registry outages, runner/toolchain changes,
 environmental metadata, and genuine repository defects in the report.
 
@@ -164,10 +169,29 @@ network/performance choice, not a security review. Assess current advisories
 separately and record findings and compatibility tradeoffs rather than implying
 the license check performed that work.
 
-Rust stable, runner images, and third-party Action tags can change independently
-of the repository. Review new diagnostics, record timing evidence for provisional
-timeouts, and test both supported Node lines when changing their floors. Do not
-assume a checksum-pinned actionlint binary means every Action is SHA-pinned.
+Direct workflow Action references and the Rust, Python and Node versions are
+explicitly pinned. Review updates to these pins together and test both supported
+Node lines when changing their floors. Hosted Ubuntu 24.04 image revisions and
+transitive downloads can still change independently of the repository. Review
+new diagnostics and record timing evidence for provisional timeouts.
+
+## Maintain Version History
+
+The active [CHANGELOG.md](../../CHANGELOG.md) uses unique descending
+`vMAJOR.MINOR.PATCH` headings with dates. Record only reviewed changes:
+increment PATCH for compatible fixes, maintenance, tests, documentation, or
+hardening; increment MINOR and reset PATCH for a compatible functional
+milestone. A new MAJOR release requires explicit Owner authorization. Do not
+use an unnumbered placeholder. The documentation check validates active
+version headings, dates, and ordering; review still establishes the accuracy
+and appropriate increment of each entry.
+
+The active change-history version is v1.2.4; the only published final release
+is v1.0.0, and the Cargo/npm package metadata remains 0.1.0. These identify
+different things. PR merges and changelog increments do not publish packages,
+create tags, or update the published snapshot. For older records, preserve
+original phase/evidence references and the archived history. See
+[governance](../governance/GOVERNANCE.md#26-changelog-rule).
 
 ## Preserve Release Evidence
 
@@ -194,7 +218,7 @@ tags, or recreate an existing release. A future release needs an explicitly
 authorized scope, reviewed version strategy, correctly bounded workflow, and
 separately verified evidence. This handbook grants none of that authorization.
 
-The release tag and `core`/`ui` package versions are separate identity surfaces;
+The changelog version, release tag, and `core`/`ui` package versions are separate identity surfaces;
 the package manifests currently retain 0.1.0. Do not silently normalize them
 to match a tag. Record any authorized version strategy before making a change.
 
