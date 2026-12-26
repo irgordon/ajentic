@@ -4,7 +4,57 @@ authority_level: authoritative
 mutation_path: changelog_entry
 ---
 
-## Unreleased - File Review Workspace
+# Changelog
+
+Numbered entries describe accepted repository changes, not automatically published releases.
+The published GitHub release remains [v1.0.0](https://github.com/irgordon/ajentic/releases/tag/v1.0.0); package metadata is independently versioned.
+Dates record the original phase evidence or the UTC merge date for PR-based entries.
+Pre-v1 active phase records are mapped to `v0.<phase>.<patch>` (base phase = patch 0), with unique patches for out-of-band records. Their original phase names and evidence remain in the body. The older [changelog archives](docs/changelog/) preserve their original historical labels.
+
+## v1.2.4 - 2026-12-26 - Maintainability, CI reproducibility, and usage documentation
+
+### Changed
+- Separate existing application-state and local-deployment-candidate tests into focused modules without changing runtime behavior.
+- Pin direct GitHub Actions references, the Ubuntu 24.04 runner family, Rust 1.101.0 with rustfmt and Clippy, and Python 3.12.16; retain exact Node 22.23.5 and 24.22.3 pins.
+- Normalize active changelog entries to unique, descending three-part versions while retaining phase provenance and dates; remove a duplicate Phase 178.2 record.
+- Clarify setup, review, development, and maintenance guidance using actual command names, environment variables, UI labels, and technical fields.
+
+### Added
+- Enforce the 1,200-line handwritten-source default with reviewed, non-growing legacy exceptions and regression tests.
+- Validate numbered changelog headings and reject placeholder entries.
+
+### Notes
+- No change to runtime authority, dependencies, package versions, release tags, publication triggers, or branch protection.
+- The runner image revisions and transitive downloads remain mutable.
+
+## v1.2.3 - 2026-12-26 - Navigation and documentation validation
+
+### Changed
+- Reduce AGENTS.md to a bounded navigation index and relocate durable constraints to their existing governance and repository instruction surfaces.
+- Enforce the navigation contract, local source destinations, required anchors, length limits, and orientation boundaries with regression coverage.
+
+### Validation
+- PR [#308](https://github.com/irgordon/ajentic/pull/308) merged; all nine post-merge CI checks passed.
+
+## v1.2.2 - 2026-12-26 - Coding guidance and phase acceptance
+
+### Changed
+- Define top-down readability, shallow nesting, focused functions, minimal comments, and the 1,200-line handwritten-source default.
+- Require an evidence-backed PASS for successful phase completion; preserve FAIL, BLOCKED, UNKNOWN, and prior-attempt evidence.
+
+### Validation
+- PR [#307](https://github.com/irgordon/ajentic/pull/307) merged; all nine post-merge CI checks passed.
+
+## v1.2.1 - 2026-12-03 - Node.js security floors
+
+### Changed
+- Raise supported Node.js 22.x and 24.x floors to 22.23.5 and 24.22.3 respectively; align CI pins and UI engine metadata.
+- Preserve dependency resolutions and integrity hashes.
+
+### Validation
+- PR [#305](https://github.com/irgordon/ajentic/pull/305) merged. Both verified Node runtimes passed the locked install, runtime policy, UI checks, schema validation, and license checks; configured two-build and integrity-evidence comparisons passed.
+
+## v1.2.0 - 2026-10-24 - File Review Workspace
 
 ### Changed
 - Replace the long local panel page with the approved file-first workspace, compact Title Case labels, Compare/Result/Activity views, and desktop review controls.
@@ -19,7 +69,7 @@ mutation_path: changelog_entry
 - Extend the license audit with bundled-asset coverage and retained-notice checks.
 - Preserve runtime authority, local transport semantics, package versions, and the protected zero-required-review CI merge policy.
 
-## Unreleased - Audience Documentation
+## v1.1.6 - 2026-10-24 - Audience Documentation
 
 ### Added
 - Organize the wiki into non-technical user, developer, and maintainer paths with shared getting-started, installation, glossary, troubleshooting, and capability references.
@@ -31,20 +81,20 @@ mutation_path: changelog_entry
 - Align bundled help with the first sample review and link it to the full audience guides.
 - Preserve the compact root README and existing runtime, publication, and branch-protection boundaries.
 
-## Unreleased - README and Setup Wiki
+## v1.1.5 - 2026-10-23 - README and Setup Wiki
 
 ### Changed
 - Keep the README focused on the product, a two-line release summary, and the MIT license.
 - Move detailed installation, validation, troubleshooting, and release-boundary guidance to `docs/wiki/README.md`.
 - Validate wiki documentation as advisory orientation and reject governance content in that location.
 
-## Unreleased - Solo-Maintainer Merge Policy
+## v1.1.4 - 2026-10-23 - Solo-Maintainer Merge Policy
 
 ### Changed
 - Require all nine CI checks on up-to-date pull requests to `main`, including for administrators, without requiring another reviewer's approval.
 - Preserve linear history, resolved conversations, and protection against force-pushes and deletion; record the Owner-selected rationale in ADR 002.
 
-## Unreleased - Validation Infrastructure
+## v1.1.3 - 2026-10-23 - Validation Infrastructure
 
 ### Changed
 - Compile all Draft 2020-12 schemas with Ajv and exercise valid/invalid payload fixtures.
@@ -69,7 +119,7 @@ mutation_path: changelog_entry
 - Validation infrastructure only; the reviewed Rust outcome and claim authority defects remain separate work.
 - No package version, runtime authority, tag, release, publishing, signing, installer, update-channel, or deployment activation.
 
-## v0.0.197.2 - 2026-08-19
+## v1.1.2 - 2026-08-19
 **Status:** Phase 197.2 - Task Outcome Evidence Binding
 
 ### Added
@@ -95,13 +145,7 @@ mutation_path: changelog_entry
 - No provider, promotion, persistence, replay, UI, workflow, deployment, package, installer, signing, or release authority changed.
 - This phase does not claim arbitrary external factual truth beyond the recorded observation/evidence boundary.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.197.1 - 2026-08-19
+## v1.1.1 - 2026-08-19
 **Status:** Phase 197.1 - Verifier-Derived Validation and Policy Evidence
 
 ### Added
@@ -127,13 +171,7 @@ mutation_path: changelog_entry
 - No package publication, installer, update channel, deployment, OS signing, notarization, tag, or GitHub Release was created.
 - Phase 197.2 postcondition-to-success-criterion binding remains separate.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.197 - 2026-08-19
+## v1.1.0 - 2026-08-19
 **Status:** Phase 197 - Authority and Completion Integrity
 
 ### Added
@@ -164,13 +202,7 @@ mutation_path: changelog_entry
 ### Notes
 - No real provider, external action execution, tag, GitHub Release, package publication, installer, update channel, deployment, OS signing, notarization, workflow behavior change, or package version change was added.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.196 - 2026-06-19
+## v1.0.3 - 2026-06-19
 **Status:** Phase 196 - Post-v1 Audit Remediation and Contract Drift Guard
 
 ### Added
@@ -193,13 +225,7 @@ mutation_path: changelog_entry
 - Unknown or unmapped values must not render as success.
 - No release, tag, package publication, installer, update channel, deployment, OS signing, notarization, backend authority change, UI authority change, workflow behavior change, or package version change occurred.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.195.1 - 2026-06-11
+## v1.0.2 - 2026-06-11
 **Status:** Phase 195.1 - Protected-Branch PR Closure and Solo-Maintainer Merge Evidence
 
 ### Added
@@ -216,13 +242,7 @@ mutation_path: changelog_entry
 - No new tag or GitHub Release was created.
 - No package publication, installer, update channel, deployment, OS signing, notarization, backend authority change, or UI authority change occurred.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.195 - 2026-06-10
+## v1.0.1 - 2026-06-10
 **Status:** Phase 195 - Post-v1 Release Closure and Evidence Preservation
 
 ### Added
@@ -253,13 +273,7 @@ mutation_path: changelog_entry
 - No backend authority change occurred.
 - No UI authority change occurred.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.194 - 2026-06-10
+## v1.0.0 - 2026-06-10
 **Status:** Phase 194 - Final Functional Acceptance and v1.0 Release Execution
 
 ### Added
@@ -274,6 +288,7 @@ mutation_path: changelog_entry
 - Extend aggregate local validation to cover final asset determinism and final release preflight checks.
 
 ### Notes
+- Published release `v1.0.0`; the original source RC is `v1.0.0-rc.1`.
 - `v1.0.0-rc.1` is the source release candidate.
 - Branch protection or ruleset status must be verified, or an explicit final-release Owner exception must be recorded before final workflow dispatch.
 - Package metadata remains separately governed and package versions remain unchanged.
@@ -284,13 +299,7 @@ mutation_path: changelog_entry
 - No OS signing or notarization path was created.
 - Rust, TypeScript, Python, and Bash authority boundaries remain unchanged.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.193 - 2026-06-10
+## v0.193.0 - 2026-06-10
 **Status:** Phase 193 - v1 Release Candidate Publication
 
 ### Added
@@ -314,13 +323,7 @@ mutation_path: changelog_entry
 - No update-channel path was created.
 - No deployment path was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.192 - 2026-06-10
+## v0.192.0 - 2026-06-10
 **Status:** Phase 192 - Read-Only Browser UI/UX Clarity and Visual Polish
 
 ### Added
@@ -349,13 +352,7 @@ mutation_path: changelog_entry
 - No deployment path was created.
 - Package versions remain unchanged.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.191 - 2026-06-10
+## v0.191.0 - 2026-06-10
 **Status:** Phase 191 - Artifact, Signing, and Release Workflow Activation Boundary
 
 ### Added
@@ -383,13 +380,7 @@ mutation_path: changelog_entry
 - RC publication remains Phase 193.
 - Final release execution remains Phase 194.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.190 - 2026-06-10
+## v0.190.0 - 2026-06-10
 **Status:** Phase 190 - v1 Release Acceleration Plan and Functional Freeze
 
 ### Added
@@ -418,13 +409,7 @@ mutation_path: changelog_entry
 - No deployment path was created.
 - No package version change was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.189 - 2026-06-10
+## v0.189.0 - 2026-06-10
 **Status:** Phase 189 - Checksums, SBOM, and Provenance Evidence
 
 ### Added
@@ -455,13 +440,7 @@ mutation_path: changelog_entry
 - No update-channel path was created.
 - No deployment path was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.188 - 2026-06-10
+## v0.188.0 - 2026-06-10
 **Status:** Phase 188 - Reproducible Artifact Build in Actions
 
 ### Added
@@ -489,13 +468,7 @@ mutation_path: changelog_entry
 - No update-channel path was created.
 - No deployment path was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.187.1 - 2026-06-10
+## v0.187.1 - 2026-06-10
 **Status:** Phase 187.1 - MIT License Activation and License-Status Closure
 
 ### Added
@@ -524,13 +497,7 @@ mutation_path: changelog_entry
 - No update-channel path was created.
 - No deployment path was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.187 - 2026-06-10
+## v0.187.0 - 2026-06-10
 **Status:** Phase 187 - Versioning, License, and Public Identity Alignment
 
 ### Added
@@ -559,13 +526,7 @@ mutation_path: changelog_entry
 - No update-channel path was created.
 - No deployment path was created.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.186 - 2026-06-10
+## v0.186.0 - 2026-06-10
 **Status:** Phase 186 - GitHub Actions Release Platform Contract
 
 ### Added
@@ -590,13 +551,7 @@ mutation_path: changelog_entry
 - No deployment path was created.
 - No license or versioning normalization was attempted.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.185 - 2026-06-10
+## v0.185.0 - 2026-06-10
 **Status:** Phase 185 - Release Stewardship Checkpoint and v1.0 Gap Registration
 
 ### Added
@@ -627,13 +582,7 @@ mutation_path: changelog_entry
 - No public-release readiness claimed.
 - No v1.0 readiness claimed.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.184.2 - 2026-05-27
+## v0.184.3 - 2026-05-27
 **Status:** Phase 184.2 - OOB Security Audit - Remaining Heuristic Triage
 
 ### Added
@@ -664,13 +613,57 @@ mutation_path: changelog_entry
 - No production/public-use approval.
 - No release readiness approval.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
+## v0.184.2 - 2026-05-27
+**Status:** Phase 184.1 - OOB Security Audit - Authority Classification Hardening
 
-## v0.0.183.1 - 2026-05-24
+### Fixed
+- Replace or isolate brittle authority-adjacent string/status heuristics with exact-match, typed, fail-closed authority classification helpers.
+- Add adversarial Rust and TypeScript tests for denial-marker handling, positive authority claims, token-boundary collisions, casing mutations, provider trust claims, action authorization claims, replay repair claims, and recovery promotion claims.
+- Preserve the Phase 184.S security-audit decision that the release path remains paused until security repairs are reviewed.
+
+### Notes
+- Out-of-band security-hardening phase.
+- No Phase 185 implementation.
+- No Release Candidate local package rehearsal feature continuation.
+- No release artifact creation.
+- No public artifact creation.
+- No public package creation.
+- No signing.
+- No publishing.
+- No deployment.
+- No public download.
+- No GitHub release.
+- No release tag.
+- No installer activation.
+- No update-channel activation.
+- No provider trust.
+- No action authorization.
+- No replay repair.
+- No recovery promotion.
+- No production/public-use approval.
+- No release readiness approval.
+- Release path remains paused pending hardening review.
+
+## v0.184.1 - 2026-05-27
+**Status:** Phase 184.S - OOB Security Audit and Release-Authority Boundary Review
+
+### Added
+- Add a security audit covering authority boundaries, execution boundaries, secret handling, release boundaries, replay/persistence behavior, UI honesty, brittle string/status heuristics, test integrity, documentation drift, and supply-chain surfaces.
+
+### Notes
+- Out-of-band audit only.
+- No Rust source changes.
+- No TypeScript source changes.
+- No runtime behavior changes.
+- No release artifact creation.
+- No signing.
+- No publishing.
+- No deployment.
+- No public distribution.
+- No production/public-use approval.
+- Phase 184 remains paused until this audit recommendation is reviewed.
+
+## v0.183.1 - 2026-05-24
 **Status:** Phase 183.1 - OOB Release Candidate Hardening Closure Validation
 
 ### Fixed
@@ -699,8 +692,7 @@ mutation_path: changelog_entry
 - No release readiness approval.
 - Phase 184 remains the next code-production phase.
 
-
-## v0.0.183 - 2026-05-23
+## v0.183.0 - 2026-05-23
 **Status:** Phase 183 - Release Candidate Hardening Closure
 
 ### Added
@@ -741,8 +733,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 184 remains the next code-production phase for Release Candidate Local Package Rehearsal.
 
-
-## v0.0.182.2 - 2026-05-23
+## v0.182.2 - 2026-05-23
 **Status:** Phase 182.2 - OOB Release Candidate Review UI Validation Closure
 
 ### Fixed
@@ -770,8 +761,7 @@ mutation_path: changelog_entry
 - No release readiness approval.
 - Phase 183 remains the next code-production phase.
 
-
-## v0.0.182.1 - 2026-05-23
+## v0.182.1 - 2026-05-23
 **Status:** Phase 182.1 - OOB Release Candidate Review UI Completion and Microcopy Pass
 
 ### Fixed
@@ -801,8 +791,7 @@ mutation_path: changelog_entry
 - No release readiness approval.
 - Phase 183 remains the next code-production phase.
 
-
-## v0.0.182 - 2026-05-23
+## v0.182.0 - 2026-05-23
 **Status:** Phase 182 - Release Candidate Review UI
 
 ### Added
@@ -843,13 +832,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 183 remains the next code-production phase for Release Candidate Hardening Closure.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.181.3 - 2026-05-23
+## v0.181.3 - 2026-05-23
 **Status:** Phase 181.3 - OOB Release Candidate Evidence Manifest Validation Closure
 
 ### Fixed
@@ -877,7 +860,7 @@ mutation_path: changelog_entry
 - No release readiness approval.
 - Phase 182 remains the next code-production phase.
 
-## v0.0.181.2 - 2026-05-23
+## v0.181.2 - 2026-05-23
 **Status:** Phase 181.2 - OOB Release Candidate Evidence Manifest Completion Fix
 
 ### Fixed
@@ -907,7 +890,7 @@ mutation_path: changelog_entry
 - No release readiness approval.
 - Phase 182 remains the next code-production phase.
 
-## v0.0.181.1 - 2026-05-23
+## v0.181.1 - 2026-05-23
 **Status:** Phase 181.1 - Release Candidate Label and Evidence Manifest
 
 ### Added
@@ -949,7 +932,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 182 remains the next code-production phase for Release Candidate Review UI.
 
-## v0.0.181.0 - 2026-05-23
+## v0.181.0 - 2026-05-23
 **Status:** Phase 181.0 - OOB Release Candidate Manifest Shape Reconnaissance
 
 ### Added
@@ -970,8 +953,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 181 remains the next code-production phase.
 
-
-## v0.0.180.2 - 2026-05-23
+## v0.180.2 - 2026-05-23
 **Status:** Phase 180.2 - OOB Production Release Path and Stale Code Audit
 
 ### Added
@@ -993,7 +975,7 @@ mutation_path: changelog_entry
 - No Release Candidate decision change.
 - Phase 181 remains deferred until the audit recommendation is recorded.
 
-## v0.0.180.1 - 2026-05-23
+## v0.180.1 - 2026-05-23
 **Status:** Phase 180.1 - OOB Release Candidate Decision Validation Closure
 
 ### Fixed
@@ -1018,7 +1000,7 @@ mutation_path: changelog_entry
 - No production/public-use approval.
 - Phase 181 remains the next code-production phase.
 
-## v0.0.180 - 2026-05-22
+## v0.180.0 - 2026-05-22
 **Status:** Phase 180 - Release Candidate Decision Gate
 
 ### Changed
@@ -1053,8 +1035,7 @@ mutation_path: changelog_entry
 - Release Candidate supportability is not deployment approval.
 - Release Candidate supportability does not create artifacts.
 
-
-## v0.0.179.3 - 2026-05-22
+## v0.179.3 - 2026-05-22
 **Status:** Phase 179.3 - OOB Dry-Run Rehearsal Validation Closure
 
 ### Fixed
@@ -1074,7 +1055,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 180 remains the next decision gate.
 
-## v0.0.179.2 - 2026-05-22
+## v0.179.2 - 2026-05-22
 **Status:** Phase 179.2 - OOB Dry-Run Rehearsal UI Forbidden-Label Fix
 
 ### Fixed
@@ -1096,7 +1077,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 180 remains the next decision gate.
 
-## v0.0.179.1 - 2026-05-22
+## v0.179.1 - 2026-05-22
 **Status:** Phase 179.1 - OOB Release Candidate Dry-Run Rehearsal Completion Fix
 
 ### Fixed
@@ -1125,7 +1106,7 @@ mutation_path: changelog_entry
 - No replay repair.
 - No recovery promotion.
 
-## v0.0.179 - 2026-05-22
+## v0.179.0 - 2026-05-22
 **Status:** Phase 179 - Release Candidate Dry-Run Rehearsal
 
 ### Added
@@ -1164,13 +1145,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 180 remains the next Release Candidate decision gate.
 
----
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.178.3 - 2026-05-22
+## v0.178.3 - 2026-05-22
 **Status:** Phase 178.3 - OOB Core Purpose Audit Validation Closure
 
 ### Fixed
@@ -1195,7 +1170,7 @@ mutation_path: changelog_entry
 - No production/public-use approval.
 - Phase 179 remains the next code-production phase.
 
-## v0.0.178.2 - 2026-05-22
+## v0.178.2 - 2026-05-22
 **Status:** Phase 178.2 - OOB Core Purpose and Drift Audit
 
 ### Added
@@ -1217,7 +1192,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 179 remains deferred until the audit recommendation is recorded.
 
-## v0.0.178.1 - 2026-05-22
+## v0.178.1 - 2026-05-22
 **Status:** Phase 178.1 - OOB Release Candidate Gap Review Validation Closure
 
 ### Fixed
@@ -1244,7 +1219,7 @@ mutation_path: changelog_entry
 - No recovery promotion.
 - Phase 179 remains the next code-production phase.
 
-## v0.0.178 - 2026-05-22
+## v0.178.0 - 2026-05-22
 **Status:** Phase 178 - Release Candidate Gap Review and Hardening
 
 ### Added
@@ -1282,36 +1257,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 179 remains the next code-production phase for Release Candidate Dry-Run Rehearsal.
 
----
-
-## v0.0.178.2 - 2026-05-22
-**Status:** Phase 178.2 - OOB Core Purpose and Drift Audit
-
-### Added
-- Add a top-down core purpose and drift audit covering determinism, bounded control, non-authority boundaries, provider/execution guardrails, release-path guardrails, UI honesty, documentation truth dimensions, architecture/modularity, and validation integrity.
-
-### Notes
-- Out-of-band audit only.
-- No Rust source changes.
-- No TypeScript source changes.
-- No runtime behavior changes.
-- No tests changed.
-- No schema changes.
-- No roadmap changes.
-- No signing.
-- No publishing.
-- No deployment.
-- No public distribution.
-- No release readiness approval.
-- No Release Candidate approval.
-- Phase 179 remains deferred until the audit recommendation is recorded.
-
-truth_dimension: historical
-authority_level: authoritative
-mutation_path: changelog_entry
----
-
-## v0.0.177.1 - 2026-05-21
+## v0.177.1 - 2026-05-21
 **Status:** Phase 177.1 - OOB Release Candidate Evidence Assembly Formatting Fix
 
 ### Fixed
@@ -1331,7 +1277,44 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 178 remains the next code-production phase after Phase 177 validation closure.
 
-## v0.0.176 - 2026-05-19
+## v0.177.0 - 2026-05-20
+**Status:** Phase 177 - Release Candidate Evidence Assembly UI
+
+### Added
+- Add Rust-owned release-candidate evidence assembly projection with deterministic evidence categories, source linkage, missing evidence, blockers, validation summary, and no-approval boundaries.
+- Add UI rendering for Release Candidate evidence assembly status, category sections, upstream linkage, missing evidence, blockers, validation summaries, and no-release-readiness/no-approval wording.
+- Add Rust and TypeScript tests for complete upstream evidence rendering, missing/rejected upstream evidence handling, deterministic ordering/rendering, and non-authority boundaries.
+
+### Changed
+- Extend the local operator shell projection with release-candidate evidence assembly state using thin integration.
+- Update the local UI shell to display release-candidate evidence assembly review state.
+- Update checklists/current-phase.md to Phase 177 procedural truth.
+
+### Notes
+- Code-production phase.
+- Evidence assembly organizes release-candidate evidence for review.
+- Evidence assembly does not approve Release Candidate status.
+- Evidence assembly does not approve release readiness.
+- Evidence assembly does not sign.
+- Evidence assembly does not publish.
+- Evidence assembly does not deploy.
+- Evidence assembly does not release.
+- Evidence assembly does not distribute.
+- No public download.
+- No GitHub release.
+- No release tag.
+- No installer activation.
+- No update-channel activation.
+- No provider trust approval.
+- No action authorization.
+- No replay repair.
+- No recovery promotion.
+- No production persistence.
+- No public-use approval.
+- No readiness approval.
+- Phase 178 remains the next code-production phase for Release Candidate Gap Review and Hardening.
+
+## v0.176.0 - 2026-05-19
 **Status:** Phase 176 - Signing and Key-Custody Dry Run
 
 ### Added
@@ -1374,7 +1357,7 @@ mutation_path: changelog_entry
 - No readiness approval.
 - Phase 177 remains the next code-production phase for Release Candidate Evidence Assembly UI.
 
-## v0.0.175.1 - 2026-05-19
+## v0.175.1 - 2026-05-19
 **Status:** Phase 175.1 - OOB Alignment Checkpoint Validation Closure
 
 ### Fixed
@@ -1399,7 +1382,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 176 remains the next code-production phase.
 
-## v0.0.175 - 2026-05-19
+## v0.175.0 - 2026-05-19
 **Status:** Phase 175 - Code-Production Alignment Checkpoint
 
 ### Changed
@@ -1433,8 +1416,7 @@ mutation_path: changelog_entry
 - Installer/distribution contract describes constraints only.
 - Phase 176 is expected to resume code production.
 
-
-## v0.0.174.2 - 2026-05-19
+## v0.174.2 - 2026-05-19
 **Status:** Phase 174.2 - OOB Frontmatter Validation Fix
 
 ### Fixed
@@ -1457,7 +1439,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 175 remains the next alignment checkpoint after Phase 174.2 validation closure.
 
-## v0.0.174.0 - 2026-05-18
+## v0.174.1 - 2026-05-18
 **Status:** Phase 174.0 - OOB Installer Distribution Formatting Fix
 
 ### Fixed
@@ -1479,7 +1461,7 @@ mutation_path: changelog_entry
 - No Release Candidate approval.
 - Phase 174.1 remains required to complete validation, missing evidence, blocker, Rust test, and TypeScript test coverage.
 
-## v0.0.174 - 2026-05-18
+## v0.174.0 - 2026-05-18
 **Status:** Phase 174 - Installer and Distribution Contract Surface
 
 ### Added
@@ -1515,93 +1497,3 @@ mutation_path: changelog_entry
 - No public-use approval.
 - No readiness approval.
 - Phase 175 remains the next alignment checkpoint.
-
----
-
-
-## v0.0.177 - 2026-05-20
-**Status:** Phase 177 - Release Candidate Evidence Assembly UI
-
-### Added
-- Add Rust-owned release-candidate evidence assembly projection with deterministic evidence categories, source linkage, missing evidence, blockers, validation summary, and no-approval boundaries.
-- Add UI rendering for Release Candidate evidence assembly status, category sections, upstream linkage, missing evidence, blockers, validation summaries, and no-release-readiness/no-approval wording.
-- Add Rust and TypeScript tests for complete upstream evidence rendering, missing/rejected upstream evidence handling, deterministic ordering/rendering, and non-authority boundaries.
-
-### Changed
-- Extend the local operator shell projection with release-candidate evidence assembly state using thin integration.
-- Update the local UI shell to display release-candidate evidence assembly review state.
-- Update checklists/current-phase.md to Phase 177 procedural truth.
-
-### Notes
-- Code-production phase.
-- Evidence assembly organizes release-candidate evidence for review.
-- Evidence assembly does not approve Release Candidate status.
-- Evidence assembly does not approve release readiness.
-- Evidence assembly does not sign.
-- Evidence assembly does not publish.
-- Evidence assembly does not deploy.
-- Evidence assembly does not release.
-- Evidence assembly does not distribute.
-- No public download.
-- No GitHub release.
-- No release tag.
-- No installer activation.
-- No update-channel activation.
-- No provider trust approval.
-- No action authorization.
-- No replay repair.
-- No recovery promotion.
-- No production persistence.
-- No public-use approval.
-- No readiness approval.
-- Phase 178 remains the next code-production phase for Release Candidate Gap Review and Hardening.
-
-## v0.0.184.S - 2026-05-27
-**Status:** Phase 184.S - OOB Security Audit and Release-Authority Boundary Review
-
-### Added
-- Add a security audit covering authority boundaries, execution boundaries, secret handling, release boundaries, replay/persistence behavior, UI honesty, brittle string/status heuristics, test integrity, documentation drift, and supply-chain surfaces.
-
-### Notes
-- Out-of-band audit only.
-- No Rust source changes.
-- No TypeScript source changes.
-- No runtime behavior changes.
-- No release artifact creation.
-- No signing.
-- No publishing.
-- No deployment.
-- No public distribution.
-- No production/public-use approval.
-- Phase 184 remains paused until this audit recommendation is reviewed.
-
-## v0.0.184.1 - 2026-05-27
-**Status:** Phase 184.1 - OOB Security Audit - Authority Classification Hardening
-
-### Fixed
-- Replace or isolate brittle authority-adjacent string/status heuristics with exact-match, typed, fail-closed authority classification helpers.
-- Add adversarial Rust and TypeScript tests for denial-marker handling, positive authority claims, token-boundary collisions, casing mutations, provider trust claims, action authorization claims, replay repair claims, and recovery promotion claims.
-- Preserve the Phase 184.S security-audit decision that the release path remains paused until security repairs are reviewed.
-
-### Notes
-- Out-of-band security-hardening phase.
-- No Phase 185 implementation.
-- No Release Candidate local package rehearsal feature continuation.
-- No release artifact creation.
-- No public artifact creation.
-- No public package creation.
-- No signing.
-- No publishing.
-- No deployment.
-- No public download.
-- No GitHub release.
-- No release tag.
-- No installer activation.
-- No update-channel activation.
-- No provider trust.
-- No action authorization.
-- No replay repair.
-- No recovery promotion.
-- No production/public-use approval.
-- No release readiness approval.
-- Release path remains paused pending hardening review.
