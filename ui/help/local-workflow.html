@@ -5,7 +5,7 @@
   <main>
     <h1>Local workflow</h1>
     <p>The first review uses Run Sample, Result, Review Decision, and Activity / Decision History. Compare is an illustrative sample, not generated file output. Advanced controls are under View / Developer Details.</p>
-    <p>The local workflow moves in one visible path: provider setup → constrained invocation → provider output pipeline → validation/review → staged proposal → staged validation → candidate review → operator decision → local candidate materialization → replay/status → evidence export → session package → restore/history.</p>
+    <p>Developer Details shows separate local test stages: provider setup → constrained invocation → provider output pipeline → validation/review → staged proposal → staged validation → candidate review → operator decision → local candidate materialization → replay/status → evidence export → session package → restore/history.</p>
     <h2>What each stage does</h2>
     <ul>
       <li>Provider setup records a local adapter shape and provider configuration. It protects the shell from unknown provider paths.</li>
@@ -16,12 +16,12 @@
       <li>Staged validation checks the staged proposal before any local decision is recorded.</li>
       <li>Candidate review shows what the operator is deciding on.</li>
       <li>Operator decision records local intent only. It does not authorize actions.</li>
-      <li>Local candidate materialization creates local candidate output after the required local steps. It is not production approval.</li>
+      <li>Local candidate materialization requests a draft representation after the required local steps. The combined sample exercise currently rejects this request with <code>provider_execution_result_id_mismatch</code>; it does not create draft output or write files.</li>
       <li>Replay/status summarizes recorded local decisions. It does not repair replay.</li>
       <li>Evidence export and session package collect local evidence for review. Evidence is not authority.</li>
       <li>Restore/history shows read-back and restore previews. Verification does not repair replay or promote recovery.</li>
     </ul>
-    <p>This local workflow is local-only and non-production.</p>
+    <p>These stages demonstrate separate checks and summaries. They are not a verified end-to-end path, a live AI connection, or a durable record. See the <a href="https://github.com/irgordon/ajentic/blob/main/docs/wiki/user-guide.md#optional-provider-exercise">optional provider exercise</a> for the current limitation. This local workflow is local-only and non-production.</p>
     <p><a href="index.html">Back to help index</a></p>
   </main>
 </body>
