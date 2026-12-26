@@ -45,6 +45,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
   scripts/reproducible_artifacts.py \
   scripts/validate_structure.py \
   scripts/validate_docs.py \
+  scripts/validate_source_size.py \
+  scripts/test_validation_source_size.py \
+  scripts/test_validation_workflow_pins.py \
   scripts/validate_operator_intent_contract_map.py \
   scripts/check_ci_prerequisites.py \
   scripts/test_validation_infrastructure.py \
@@ -55,6 +58,10 @@ echo "  Python OK"
 echo "Running repository structure validation..."
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_structure.py
 echo "  structure OK"
+
+echo "Running source size validation..."
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_source_size.py
+echo "  source size OK"
 
 echo "Running documentation boundary validation..."
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_docs.py
