@@ -11,6 +11,16 @@ The published GitHub release remains [v1.0.0](https://github.com/irgordon/ajenti
 Dates record the original phase evidence or the UTC merge date for PR-based entries.
 Pre-v1 active phase records are mapped to `v0.<phase>.<patch>` (base phase = patch 0), with unique patches for out-of-band records. Their original phase names and evidence remain in the body. The older [changelog archives](docs/changelog/) preserve their original historical labels.
 
+## v1.2.6 - 2026-12-26 - Mandatory dependency advisory checks
+
+### Security
+- Require the checksum-pinned RustSec cargo-audit 0.23.0 scan of the Cargo lockfile with a fresh advisory database and warnings denied.
+- Require npm advisory scanning including development dependencies and low-severity findings. Preserve all nine required check names and fail closed on unavailable scan evidence.
+- Document the scan policy, external tool provenance, and limitations separately from license and artifact evidence, with a workflow regression.
+
+### Notes
+- No new project dependency, package version, runtime authority, release tag or publication trigger.
+
 ## v1.2.5 - 2026-12-26 - Development dependency security remediation
 
 ### Security
