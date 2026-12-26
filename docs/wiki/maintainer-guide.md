@@ -61,16 +61,18 @@ second person to approve the Owner's work. It is not an administrator bypass.
 5. Confirm the branch is up to date with `main` and conversations are resolved.
 6. Use a normal squash or rebase merge, consistent with linear history.
 7. Fetch and fast-forward local `main`; verify the merge result and working tree.
+8. Check all nine post-merge results on the resulting main commit. Record the
+   commit SHA and run links; a passed PR alone is not post-merge evidence.
 
 Required check names:
 
 | Check | Principal Coverage |
 | --- | --- |
-| Repository validation | Node policy, placement/docs, contract map, Rust boundary lint |
-| Rust | Formatting, build, tests, warnings-denied Clippy |
+| Repository validation | Node policy, placement/docs, tracked generated files, source size, contract map, Rust boundary lint |
+| Rust | Fresh RustSec advisory scan, formatting, build, tests, warnings-denied Clippy |
 | TypeScript UI | Typecheck, boundary lint, build, API behavior tests |
 | Node 24 compatibility | UI, contracts, and license inventory on the second supported Node line |
-| Schemas | Ajv2020 compilation/fixtures and reviewed dependency licenses |
+| Schemas | npm advisory scan including development dependencies, Ajv2020 compilation/fixtures, reviewed dependency licenses |
 | Scripts | actionlint, infrastructure regressions, and shell parsing |
 | Full deterministic check | Clean-tree aggregate plus artifact/evidence and repository checks |
 | Internal candidate artifact reproducibility | Independent internal two-build artifact and evidence checks |
@@ -110,7 +112,14 @@ git switch main
 git pull --ff-only origin main
 git log --oneline -5
 git status --short --branch
+MAIN_SHA=$(git rev-parse HEAD)
+gh api "repos/irgordon/ajentic/commits/$MAIN_SHA/check-runs" \
+  --jq '.check_runs[] | [.name, .status, .conclusion, .details_url] | @tsv'
 ```
+
+Compare the returned check names with the table above. Wait for each required
+check on that exact merged commit to conclude successfully. Investigate any
+failed, missing, or skipped check before treating the new baseline as validated.
 
 ## Verify Protection Without Changing It
 
@@ -194,10 +203,11 @@ use an unnumbered placeholder. The documentation check validates active
 version headings, dates, and ordering; review still establishes the accuracy
 and appropriate increment of each entry.
 
-The active change-history version is v1.2.4; the only published final release
-is v1.0.0, and the Cargo/npm package metadata remains 0.1.0. These identify
-different things. PR merges and changelog increments do not publish packages,
-create tags, or update the published snapshot. For older records, preserve
+Read the latest numbered entry in `CHANGELOG.md` for the source version, and
+check [GitHub Releases](https://github.com/irgordon/ajentic/releases) for the
+actually published snapshot. Cargo and npm package metadata remain 0.1.0.
+These identify different things. PR merges and changelog increments do not
+publish packages, create tags, or update the published snapshot. For older records, preserve
 original phase/evidence references and the archived history. See
 [governance](../governance/GOVERNANCE.md#26-changelog-rule).
 
